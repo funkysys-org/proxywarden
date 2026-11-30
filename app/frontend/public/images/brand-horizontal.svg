@@ -1,16 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64">
-  <defs>
-    <linearGradient id="pwg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14b8a6"/>
-      <stop offset="1" stop-color="#0f766e"/>
-    </linearGradient>
-  </defs>
   <style>
     .wordmark { fill: #1e293b; }
     @media (prefers-color-scheme: dark) { .wordmark { fill: #e2e8f0; } }
   </style>
-  <path d="M24 6l16 5.4v13.2c0 9.5-6.7 16.1-16 18.8-9.3-2.7-16-9.3-16-18.8V11.4z" fill="url(#pwg)"/>
-  <circle cx="24" cy="20" r="4" fill="#fff"/>
-  <path d="M22 23h4l2.2 9.5h-8.4z" fill="#fff"/>
-  <text class="wordmark" x="52" y="43" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700">Proxywarden</text>
+  <!-- the new mark (proxy-logo): one ingress, three destinations, the green
+       shield at the proxy node — scaled 512→48, its own colors intact -->
+  <g transform="translate(8,8) scale(0.09375)">
+    <rect width="512" height="512" rx="112" fill="#0E1B2C"/>
+    <g fill="none" stroke="#F4F7FA" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M118 256H256"/>
+      <path d="M256 256H378"/>
+      <path d="M256 256V164Q256 136 284 136H378"/>
+      <path d="M256 256V348Q256 376 284 376H378"/>
+    </g>
+    <path fill="#2EE6A6" stroke="#0E1B2C" stroke-width="14" stroke-linejoin="round" d="M256 182L326 208V258C326 298 299 316 256 332C213 316 186 298 186 258V208Z"/>
+    <g fill="#F4F7FA">
+      <circle cx="106" cy="256" r="34"/>
+      <circle cx="398" cy="136" r="34"/>
+      <circle cx="398" cy="256" r="34"/>
+      <circle cx="398" cy="376" r="34"/>
+    </g>
+  </g>
+  <text class="wordmark" x="66" y="43" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="700">Proxywarden</text>
 </svg>
