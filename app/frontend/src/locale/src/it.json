@@ -743,6 +743,90 @@
 	"redirection-host.forward-http-code": {
 		"defaultMessage": "Codice HTTP"
 	},
+	"recidive": {
+		"defaultMessage": "IP Bloccati"
+	},
+	"recidive.title": {
+		"defaultMessage": "Protezione Recidivi — IP Bloccati"
+	},
+	"recidive.blocks.title": {
+		"defaultMessage": "Attualmente bloccati"
+	},
+	"recidive.blocks.hint": {
+		"defaultMessage": "IP che insistono con ModSecurity (punteggio a finestra: flaggato = 1pt, bloccato = 3pt)."
+	},
+	"recidive.blocks.total": {
+		"defaultMessage": "{count, plural, one {# blocco attivo} other {# blocchi attivi}}"
+	},
+	"recidive.blocks.empty": {
+		"defaultMessage": "Nessun blocco — la finestra è pulita."
+	},
+	"recidive.check.now": {
+		"defaultMessage": "Verifica ora"
+	},
+	"recidive.col.ip": {
+		"defaultMessage": "Indirizzo IP"
+	},
+	"recidive.col.tier": {
+		"defaultMessage": "Livello"
+	},
+	"recidive.col.strikes": {
+		"defaultMessage": "Colpi"
+	},
+	"recidive.col.hits": {
+		"defaultMessage": "Eventi"
+	},
+	"recidive.col.blocked": {
+		"defaultMessage": "Bloccati"
+	},
+	"recidive.col.lastSeen": {
+		"defaultMessage": "Ultima attività"
+	},
+	"recidive.col.expires": {
+		"defaultMessage": "Scade in"
+	},
+	"recidive.expired": {
+		"defaultMessage": "in scadenza"
+	},
+	"recidive.unban": {
+		"defaultMessage": "Sblocca"
+	},
+	"recidive.ban.title": {
+		"defaultMessage": "Blocco manuale"
+	},
+	"recidive.ban.hint": {
+		"defaultMessage": "Override operatore: un IP che il detector non ha (ancora) bloccato, ma che vuoi fuori adesso."
+	},
+	"recidive.ban.hours": {
+		"defaultMessage": "Ore"
+	},
+	"recidive.ban.action": {
+		"defaultMessage": "Blocca"
+	},
+	"recidive.whitelist.title": {
+		"defaultMessage": "Whitelist — mai bloccati"
+	},
+	"recidive.whitelist.hint": {
+		"defaultMessage": "IP, CIDR e wildcard (198.51.100.*) che il detector salta sempre. Le reti private sono saltate by design."
+	},
+	"recidive.whitelist.empty": {
+		"defaultMessage": "Vuota — il detector di default protegge solo le reti private."
+	},
+	"recidive.whitelist.entry": {
+		"defaultMessage": "IP / CIDR / wildcard"
+	},
+	"notification.object-unbanned": {
+		"defaultMessage": "{object} rilasciato"
+	},
+	"recidive.block": {
+		"defaultMessage": "IP"
+	},
+	"recidive.check": {
+		"defaultMessage": "Verifica detector"
+	},
+	"recidive.whitelist": {
+		"defaultMessage": "Whitelist"
+	},
 	"redirection-hosts": {
 		"defaultMessage": "Host di Reindirizzamento"
 	},

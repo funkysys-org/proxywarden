@@ -1,0 +1,16 @@
+{
+	"operationId": "getRecidiveWhitelist",
+	"summary": "The never-block list (IPs/CIDRs the detector skips)",
+	"tags": ["recidive"],
+	"security": [{ "bearerAuth": ["admin"] }],
+	"responses": {
+		"200": {
+			"description": "The whitelist entries",
+			"content": {
+				"application/json": {
+					"schema": { "type": "array", "items": { "type": "string" } }
+				}
+			}
+		}
+	}
+}

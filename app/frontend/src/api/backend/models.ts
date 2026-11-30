@@ -212,6 +212,27 @@ export interface WafReport {
 	lastEvent: string | null;
 }
 
+export interface RecidiveBlock {
+	ip: string;
+	strikes: number;
+	tier: number;
+	hits: number;
+	blockedHits: number;
+	firstSeen: number;
+	lastSeen: number;
+	expiresAt: number;
+	remainingMs: number;
+	manual?: boolean;
+}
+
+export interface RecidiveBlocks {
+	total: number;
+	byTier: { tier: number; count: number }[];
+	blocks: RecidiveBlock[];
+}
+
+export type RecidiveWhitelist = string[];
+
 export interface MetricsZone {
 	requestCounter: number;
 	responses?: {

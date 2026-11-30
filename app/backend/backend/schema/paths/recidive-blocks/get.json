@@ -1,0 +1,48 @@
+{
+	"operationId": "getRecidiveBlocks",
+	"summary": "The currently auto-blocked IPs with stats and tier counts",
+	"tags": ["recidive"],
+	"security": [{ "bearerAuth": ["admin"] }],
+	"responses": {
+		"200": {
+			"description": "The blocks list",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"total": { "type": "number" },
+							"byTier": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"tier": { "type": "number" },
+										"count": { "type": "number" }
+									}
+								}
+							},
+							"blocks": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"ip": { "type": "string" },
+										"strikes": { "type": "number" },
+										"tier": { "type": "number" },
+										"hits": { "type": "number" },
+										"blockedHits": { "type": "number" },
+										"firstSeen": { "type": "number" },
+										"lastSeen": { "type": "number" },
+										"expiresAt": { "type": "number" },
+										"remainingMs": { "type": "number" }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

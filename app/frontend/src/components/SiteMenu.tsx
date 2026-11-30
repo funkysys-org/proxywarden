@@ -1,6 +1,6 @@
 // Icon set: lucide-react — the sidebar rides the new set; the rest of the
 // panel keeps the stock Tabler icons until its own migration wave.
-import { BookOpen, FileText, Home, Lock, Monitor, Settings, ShieldCheck, Users } from "lucide-react";
+import { Ban, BookOpen, FileText, Home, Lock, Monitor, Settings, ShieldCheck, Users } from "lucide-react";
 import cn from "classnames";
 import styles from "./SiteMenu.module.css";
 import React from "react";
@@ -89,6 +89,12 @@ const menuItems: MenuItem[] = [
 		to: "/users",
 		icon: Users,
 		label: "users",
+		permissionSection: ADMIN,
+	},
+	{
+		to: "/recidive",
+		icon: Ban,
+		label: "recidive",
 		permissionSection: ADMIN,
 	},
 	{

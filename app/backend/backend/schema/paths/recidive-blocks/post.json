@@ -1,0 +1,35 @@
+{
+	"operationId": "banRecidive",
+	"summary": "Ban an IP manually (operator override)",
+	"tags": ["recidive"],
+	"security": [{ "bearerAuth": ["admin"] }],
+	"requestBody": {
+		"required": true,
+		"content": {
+			"application/json": {
+				"schema": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["ip"],
+					"properties": {
+						"ip": { "type": "string" },
+						"hours": { "type": "number", "minimum": 1, "maximum": 720 }
+					}
+				}
+			}
+		}
+	},
+	"responses": {
+		"201": {
+			"description": "Banned",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": { "banned": { "type": "boolean" }, "ip": { "type": "string" } }
+					}
+				}
+			}
+		}
+	}
+}

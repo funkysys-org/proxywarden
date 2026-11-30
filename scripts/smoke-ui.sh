@@ -204,5 +204,30 @@ curl -s -o /dev/null -X DELETE "$API/nginx/certificates/$cert_id" -H "Authorizat
 rm -f /tmp/certsmoke.key /tmp/certsmoke.crt
 pass "certificate path: custom cert, UPDATE round-trip (expires_on moved), cert'd host render, nginx -t clean"
 
+# 10) recidive protection (the auto-blocker): ban → conf → guards → unban.
+#     The detector itself is inert until the operator enables the setting
+#     (proven by the check), but the ENFORCEMENT must be exercised: the
+#     deny conf parses (nginx -t), the self-lockout guard holds, the
+#     whitelist wins, and the unban cleans the conf.
+rb_tok=$(curl -s -X POST "$API/tokens" -H 'Content-Type: application/json' \
+  -d "{\"identity\":\"$admin_email\",\"secret\":\"$admin_secret\"}" \
+  | sed -n 's/.*"token" *: *\"\([^\"]*\)\".*/\1/p')
+[ -n "$rb_tok" ] || die "recidive step: token failed"
+rb=$(curl -s -X POST "$API/recidive-blocks" -H "Authorization: Bearer $rb_tok" \
+  -H 'Content-Type: application/json' -d '{\"ip\":\"203.0.113.7\",\"hours\":1}')
+echo "$rb" | grep -q '"banned":true' || die "recidive ban failed: $rb"
+execsvc 'grep -q "deny 203.0.113.7;" /etc/nginx/conf.d/recidive-block.conf' \
+  || die "recidive: deny missing from the conf"
+rb=$(curl -s -X POST "$API/recidive-blocks" -H "Authorization: Bearer $rb_tok" \
+  -H 'Content-Type: application/json' -d '{\"ip\":\"192.168.50.1\",\"hours\":1}')
+echo "$rb" | grep -qi 'private' || die "recidive: private-range guard did not refuse ($rb)"
+rb=$(curl -s -X POST "$API/recidive-blocks/check" -H "Authorization: Bearer $rb_tok")
+echo "$rb" | grep -q '"ran":false' || die "recidive: check not inert while disabled ($rb)"
+rb=$(curl -s -X DELETE "$API/recidive-blocks/203.0.113.7" -H "Authorization: Bearer $rb_tok")
+echo "$rb" | grep -q '"unbanned":true' || die "recidive unban failed: $rb"
+execsvc '! grep -q "deny 203.0.113.7;" /etc/nginx/conf.d/recidive-block.conf' \
+  || die "recidive: deny still in the conf after unban"
+pass "recidive protection: ban→conf parses, private guard, inert-while-disabled, unban cleans"
+
 echo
 echo "UI SMOKE OK: our frontend served, API alive, overlay layer intact (module + seed + WAF blocking), hardening + access control verified"

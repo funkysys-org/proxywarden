@@ -6,6 +6,7 @@ import certificateModel from "./models/certificate.js";
 import settingModel from "./models/setting.js";
 import userModel from "./models/user.js";
 import userPermissionModel from "./models/user_permission.js";
+import internalRecidive from "./internal/recidive.js";
 import fs from "node:fs/promises";
 
 export const isSetup = async () => {
@@ -127,6 +128,45 @@ const setupDefaultSettings = async () => {
 		});
 		logger.info("2FA policy setting added");
 	}
+
+	// Proxywarden recidive protection (the modsec-hits auto-blocker).
+	// Seeded DISABLED: the detector only arms when the operator opts in
+	// via the settings — a rate-based blocker that ships armed is a
+	// self-lockout waiting for a busy day.
+	const recidiveRow = await settingModel.query().select("id").where({ id: "recidive-protection" }).first();
+	if (!recidiveRow?.id) {
+		await settingModel.query().insert({
+			id: "recidive-protection",
+			name: "Recidive Protection",
+			description: "Auto-block IPs that keep triggering ModSecurity (see the Blocked IPs page)",
+			value: JSON.stringify({
+				enabled: false,
+				window_min: 10,
+				threshold: 20,
+				ttl1_h: 1,
+				ttl2_h: 6,
+				ttl3_h: 24,
+			}),
+			meta: {
+				enabled: false,
+			},
+		});
+		logger.info("Recidive protection setting added (seeded disabled)");
+	}
+};
+
+/**
+ * Starts the recidive detector timer: one scoring run every 5 minutes,
+ * plus the boot-time reseed of the deny conf (the container layer starts
+ * empty — the persisted state in /data must produce the file again).
+ * The run itself is a no-op when the setting is disabled.
+ */
+const setupRecidive = async () => {
+	await internalRecidive.bootReseed();
+	setInterval(() => {
+		internalRecidive.check().catch((e) => logger.warn(`Recidive check failed: ${e.message}`));
+	}, 1000 * 60 * 5);
+	logger.info("Recidive detector timer initialized (5m; inert until enabled)");
 };
 
 /**
@@ -190,4 +230,4 @@ const setupLogrotation = () => {
 	return runLogrotate();
 };
 
-export default () => setupDefaultUser().then(setupDefaultSettings).then(setupCertbotPlugins).then(setupLogrotation);
+export default () => setupDefaultUser().then(setupDefaultSettings).then(setupCertbotPlugins).then(setupRecidive).then(setupLogrotation);

@@ -1,0 +1,24 @@
+{
+	"operationId": "checkRecidiveBlocks",
+	"summary": "Run the detector once (the timer fires it every 5 minutes)",
+	"tags": ["recidive"],
+	"security": [{ "bearerAuth": ["admin"] }],
+	"responses": {
+		"200": {
+			"description": "The run's outcome",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": {
+							"ran": { "type": "boolean" },
+							"active": { "type": "number" },
+							"blocked": { "type": "array", "items": { "type": "string" } },
+							"released": { "type": "array", "items": { "type": "string" } }
+						}
+					}
+				}
+			}
+		}
+	}
+}

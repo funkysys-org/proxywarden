@@ -22,6 +22,8 @@ import tokensRoutes from "./tokens.js";
 import usersRoutes from "./users.js";
 import versionRoutes from "./version.js";
 import wafRoutes from "./waf.js";
+import recidiveRoutes from "./recidive.js";
+import recidiveWhitelistRoutes from "./recidive-whitelist.js";
 
 const router = express.Router({
 	caseSensitive: true,
@@ -59,6 +61,8 @@ router.use("/logs", logsRoutes);
 router.use("/reports", reportsRoutes);
 router.use("/settings", settingsRoutes);
 router.use("/waf", wafRoutes);
+router.use("/recidive-blocks", recidiveRoutes);
+router.use("/recidive-whitelist", recidiveWhitelistRoutes);
 router.use("/version", versionRoutes);
 router.use("/nginx/proxy-hosts", proxyHostsRoutes);
 router.use("/nginx/redirection-hosts", redirectionHostsRoutes);

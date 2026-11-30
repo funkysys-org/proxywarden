@@ -1,0 +1,27 @@
+{
+	"operationId": "unbanRecidive",
+	"summary": "Release a blocked IP (the manual unban)",
+	"tags": ["recidive"],
+	"security": [{ "bearerAuth": ["admin"] }],
+	"parameters": [
+		{
+			"name": "ip",
+			"in": "path",
+			"required": true,
+			"schema": { "type": "string" }
+		}
+	],
+	"responses": {
+		"200": {
+			"description": "The unban outcome",
+			"content": {
+				"application/json": {
+					"schema": {
+						"type": "object",
+						"properties": { "unbanned": { "type": "boolean" }, "ip": { "type": "string" } }
+					}
+				}
+			}
+		}
+	}
+}

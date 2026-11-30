@@ -1,0 +1,31 @@
+{
+	"operationId": "updateRecidiveWhitelist",
+	"summary": "Replace the whole whitelist",
+	"tags": ["recidive"],
+	"security": [{ "bearerAuth": ["admin"] }],
+	"requestBody": {
+		"required": true,
+		"content": {
+			"application/json": {
+				"schema": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["list"],
+					"properties": {
+						"list": { "type": "array", "items": { "type": "string" } }
+					}
+				}
+			}
+		}
+	},
+	"responses": {
+		"200": {
+			"description": "The stored whitelist",
+			"content": {
+				"application/json": {
+					"schema": { "type": "array", "items": { "type": "string" } }
+				}
+			}
+		}
+	}
+}

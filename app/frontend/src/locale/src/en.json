@@ -755,6 +755,90 @@
 	"redirection-host.forward-http-code": {
 		"defaultMessage": "HTTP Code"
 	},
+	"recidive": {
+		"defaultMessage": "Blocked IPs"
+	},
+	"recidive.title": {
+		"defaultMessage": "Recidive Protection — Blocked IPs"
+	},
+	"recidive.blocks.title": {
+		"defaultMessage": "Currently blocked"
+	},
+	"recidive.blocks.hint": {
+		"defaultMessage": "IPs that keep triggering ModSecurity (scored per window: flagged = 1pt, blocked = 3pt)."
+	},
+	"recidive.blocks.total": {
+		"defaultMessage": "{count, plural, one {# block active} other {# blocks active}}"
+	},
+	"recidive.blocks.empty": {
+		"defaultMessage": "No blocks — the window is clean."
+	},
+	"recidive.check.now": {
+		"defaultMessage": "Run check now"
+	},
+	"recidive.col.ip": {
+		"defaultMessage": "IP Address"
+	},
+	"recidive.col.tier": {
+		"defaultMessage": "Tier"
+	},
+	"recidive.col.strikes": {
+		"defaultMessage": "Strikes"
+	},
+	"recidive.col.hits": {
+		"defaultMessage": "Hits"
+	},
+	"recidive.col.blocked": {
+		"defaultMessage": "Blocked"
+	},
+	"recidive.col.lastSeen": {
+		"defaultMessage": "Last seen"
+	},
+	"recidive.col.expires": {
+		"defaultMessage": "Expires in"
+	},
+	"recidive.expired": {
+		"defaultMessage": "expiring"
+	},
+	"recidive.unban": {
+		"defaultMessage": "Unban"
+	},
+	"recidive.ban.title": {
+		"defaultMessage": "Manual ban"
+	},
+	"recidive.ban.hint": {
+		"defaultMessage": "Operator override: an IP/CIDR the detector has not blocked (yet), but you want out now."
+	},
+	"recidive.ban.hours": {
+		"defaultMessage": "Hours"
+	},
+	"recidive.ban.action": {
+		"defaultMessage": "Ban"
+	},
+	"recidive.whitelist.title": {
+		"defaultMessage": "Whitelist — never blocked"
+	},
+	"recidive.whitelist.hint": {
+		"defaultMessage": "IPs, CIDRs and wildcards (198.51.100.*) the detector always skips. Private ranges are skipped by design."
+	},
+	"recidive.whitelist.empty": {
+		"defaultMessage": "Empty — the detector only guards the private ranges by default."
+	},
+	"recidive.whitelist.entry": {
+		"defaultMessage": "IP / CIDR / wildcard"
+	},
+	"notification.object-unbanned": {
+		"defaultMessage": "{object} released"
+	},
+	"recidive.block": {
+		"defaultMessage": "IP"
+	},
+	"recidive.check": {
+		"defaultMessage": "Detector check"
+	},
+	"recidive.whitelist": {
+		"defaultMessage": "Whitelist"
+	},
 	"redirection-hosts": {
 		"defaultMessage": "Redirection Hosts"
 	},
