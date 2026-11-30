@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-  <path d="M32 4l24 8v20c0 14-10 24-24 28C18 56 8 46 8 32V12z" fill="#000000"/>
+<!-- Safari pinned-tab mask: the routing glyph (one ingress, three
+     destinations, the shield node) as a monochrome silhouette — the
+     background square is deliberately absent: the mask IS the shape,
+     the color comes from the mask-icon link's color attribute. -->
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#000000" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 256H256"/>
+    <path d="M256 256H392"/>
+    <path d="M256 256V148Q256 118 286 118H392"/>
+    <path d="M256 256V364Q256 394 286 394H392"/>
+  </g>
+  <path fill="#000000" d="M256 176L338 206V262C338 306 308 326 256 344C204 326 174 306 174 262V206Z"/>
+  <g fill="#000000">
+    <circle cx="72" cy="256" r="46"/>
+    <circle cx="412" cy="118" r="46"/>
+    <circle cx="412" cy="256" r="46"/>
+    <circle cx="412" cy="394" r="46"/>
+  </g>
 </svg>
