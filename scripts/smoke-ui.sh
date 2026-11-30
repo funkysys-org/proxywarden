@@ -214,12 +214,12 @@ rb_tok=$(curl -s -X POST "$API/tokens" -H 'Content-Type: application/json' \
   | sed -n 's/.*"token" *: *\"\([^\"]*\)\".*/\1/p')
 [ -n "$rb_tok" ] || die "recidive step: token failed"
 rb=$(curl -s -X POST "$API/recidive-blocks" -H "Authorization: Bearer $rb_tok" \
-  -H 'Content-Type: application/json' -d '{\"ip\":\"203.0.113.7\",\"hours\":1}')
+  -H 'Content-Type: application/json' -d '{"ip":"203.0.113.7","hours":1}')
 echo "$rb" | grep -q '"banned":true' || die "recidive ban failed: $rb"
 execsvc 'grep -q "deny 203.0.113.7;" /etc/nginx/conf.d/recidive-block.conf' \
   || die "recidive: deny missing from the conf"
 rb=$(curl -s -X POST "$API/recidive-blocks" -H "Authorization: Bearer $rb_tok" \
-  -H 'Content-Type: application/json' -d '{\"ip\":\"192.168.50.1\",\"hours\":1}')
+  -H 'Content-Type: application/json' -d '{"ip":"192.168.50.1","hours":1}')
 echo "$rb" | grep -qi 'private' || die "recidive: private-range guard did not refuse ($rb)"
 rb=$(curl -s -X POST "$API/recidive-blocks/check" -H "Authorization: Bearer $rb_tok")
 echo "$rb" | grep -q '"ran":false' || die "recidive: check not inert while disabled ($rb)"
