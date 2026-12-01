@@ -251,6 +251,7 @@ export interface MetricsReport {
 	generatedAt: string;
 	visibility: string;
 	serverZones: Record<string, MetricsZone>;
+	vtsAvailable?: boolean;
 }
 
 export interface DeadHost {

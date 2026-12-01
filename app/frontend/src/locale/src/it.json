@@ -1118,6 +1118,12 @@
 	"dashboard.certificates-hint": {
 		"defaultMessage": "Certificati scaduti, e non Let's Encrypt in scadenza entro 60 giorni"
 	},
+	"dashboard.section-error.title": {
+		"defaultMessage": "Questa sezione non può essere visualizzata"
+	},
+	"dashboard.section-error.hint": {
+		"defaultMessage": "Il resto della pagina funziona. Dettaglio tecnico: {message}"
+	},
 	"dashboard.cert-expired": {
 		"defaultMessage": "Scaduto"
 	},

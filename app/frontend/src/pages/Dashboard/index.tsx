@@ -2,6 +2,7 @@ import { IconArrowsCross, IconBolt, IconBoltOff, IconDisc, IconFileText } from "
 import { useNavigate } from "react-router-dom";
 import { HasPermission } from "src/components";
 import { MetricsDashboard } from "src/components/MetricsDashboard";
+import { SectionErrorBoundary } from "src/components/SectionErrorBoundary";
 import { useCertificates, useHostReport } from "src/hooks";
 import { T } from "src/locale";
 import { ADMIN, DEAD_HOSTS, PROXY_HOSTS, REDIRECTION_HOSTS, STATIC_HOSTS, STREAMS, VIEW } from "src/modules/Permissions";
@@ -197,9 +198,12 @@ const Dashboard = () => {
 				</div>
 			)}
 
-			{/* Metrics + WAF activity: admin-only, was the standalone /metrics page */}
+			{/* Metrics + WAF activity: admin-only, was the standalone /metrics page.
+			    The boundary: one section's crash must never blank the home. */}
 			<HasPermission section={ADMIN} permission={VIEW} hideError>
-				<MetricsDashboard />
+				<SectionErrorBoundary>
+					<MetricsDashboard />
+				</SectionErrorBoundary>
 			</HasPermission>
 		</div>
 	);

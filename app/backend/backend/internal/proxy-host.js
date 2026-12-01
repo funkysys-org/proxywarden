@@ -12,6 +12,26 @@ const omissions = () => {
 	return ["is_deleted", "owner.is_deleted"];
 };
 
+/**
+ * max_body_size owns the client_max_body_size directive: the template
+ * renders it when the field is set. A stray copy in advanced_config
+ * (added by hand or left from a pre-field era) would duplicate it at
+ * render — nginx -t [emerg], vhost quarantined. Fail the save naming
+ * the conflict instead (fail-closed, no half-states).
+ * @param {Object} data the incoming host payload
+ */
+const checkMaxBodySizeConflict = (data) => {
+	if (
+		data.max_body_size &&
+		data.advanced_config &&
+		/client_max_body_size\s+\d/.test(String(data.advanced_config))
+	) {
+		throw new errs.ConfigurationError(
+			"client_max_body_size is set in the Advanced config tab — remove it there to use the Max Body Size field (two copies would break the vhost)",
+		);
+	}
+};
+
 const internalProxyHost = {
 	/**
 	 * @param   {Access}  access
@@ -20,6 +40,7 @@ const internalProxyHost = {
 	 */
 	create: (access, data) => {
 		let thisData = data;
+		checkMaxBodySizeConflict(thisData);
 		const createCertificate = thisData.certificate_id === "new";
 
 		if (createCertificate) {
@@ -120,6 +141,7 @@ const internalProxyHost = {
 	 */
 	update: (access, data) => {
 		let thisData = data;
+		checkMaxBodySizeConflict(thisData);
 		const createCertificate = thisData.certificate_id === "new";
 
 		if (createCertificate) {

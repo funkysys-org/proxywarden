@@ -1130,6 +1130,12 @@
 	"dashboard.certificates-hint": {
 		"defaultMessage": "Expired certificates, and non-Let's Encrypt ones expiring within 60 days"
 	},
+	"dashboard.section-error.title": {
+		"defaultMessage": "This section could not be rendered"
+	},
+	"dashboard.section-error.hint": {
+		"defaultMessage": "The rest of the page is fine. Technical detail: {message}"
+	},
 	"dashboard.cert-expired": {
 		"defaultMessage": "Expired"
 	},

@@ -95,7 +95,23 @@ const internalMetrics = {
 				});
 			}
 
-			const vts = await fetchVtsJson();
+			let vts;
+			try {
+				vts = await fetchVtsJson();
+			} catch (e) {
+				// The vts read can legitimately fail: a fresh boot (nginx not ready
+				// yet), a dev bench with no nginx at all, a transient admin hiccup.
+				// The report DEGRADES to the empty shape — a 500 here blanked the
+				// whole Dashboard on fresh installs (the metrics section lives in
+				// the home page since the merge).
+				console.warn?.(`metrics: vts status unavailable: ${e.message}`);
+				return {
+					generatedAt: new Date().toISOString(),
+					visibility: isAdmin ? "all" : "user",
+					serverZones: {},
+					vtsAvailable: false,
+				};
+			}
 			const zones = vts?.serverZones || {};
 			const serverZones = {};
 			Object.keys(zones).forEach((zone) => {
@@ -109,6 +125,7 @@ const internalMetrics = {
 				generatedAt: new Date().toISOString(),
 				visibility: isAdmin ? "all" : "user",
 				serverZones,
+				vtsAvailable: true,
 			};
 		});
 	},
