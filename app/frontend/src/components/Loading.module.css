@@ -1,3 +1,45 @@
 .logo {
 	max-height: 100px;
 }
+
+/* Splash loading: only the mark, bouncing like a ball — Grafana-style. */
+.splash {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 180px; /* room for the bounce travel so the page doesn't jump */
+}
+
+.splash .logo {
+	height: 112px;
+	max-height: none;
+	transform-origin: 50% 100%;
+	animation: pw-splash-bounce 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.splash .logo {
+		animation: none;
+	}
+}
+
+@keyframes pw-splash-bounce {
+	0%, 20%, 53%, 100% {
+		transform: translate3d(0, 0, 0);
+		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+	40%, 43% {
+		transform: translate3d(0, -56px, 0) scaleY(1.08);
+		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	}
+	70% {
+		transform: translate3d(0, -28px, 0) scaleY(1.04);
+		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	}
+	80% {
+		transform: translate3d(0, 0, 0) scaleY(0.96);
+	}
+	90% {
+		transform: translate3d(0, -6px, 0) scaleY(1.02);
+	}
+}
