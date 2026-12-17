@@ -140,6 +140,9 @@
 	"action.renew": {
 		"defaultMessage": "Gia hạn"
 	},
+	"action.update": {
+		"defaultMessage": "Cập nhật"
+	},
 	"action.view-details": {
 		"defaultMessage": "Xem chi tiết"
 	},
@@ -187,6 +190,9 @@
 	},
 	"certificates.custom": {
 		"defaultMessage": "Chứng chỉ tùy chỉnh"
+	},
+	"certificates.custom.update-hint": {
+		"defaultMessage": "Chọn chứng chỉ và khóa đã gia hạn: chúng sẽ thay thế các tệp hiện tại và ngày hết hạn được cập nhật tự động."
 	},
 	"certificates.custom.warning": {
 		"defaultMessage": "Không hỗ trợ tệp khóa có đặt cụm mật khẩu bảo vệ."
@@ -276,7 +282,7 @@
 		"defaultMessage": "Chi tiết"
 	},
 	"column.email": {
-		"defaultMessage": "Email"
+		"defaultMessage": "Địa chỉ email"
 	},
 	"column.error": {
 		"defaultMessage": "Lỗi"
@@ -334,6 +340,21 @@
 	},
 	"dashboard": {
 		"defaultMessage": "Bảng điều khiển"
+	},
+	"dashboard.cert-expired": {
+		"defaultMessage": "Đã hết hạn"
+	},
+	"dashboard.cert-expiry": {
+		"defaultMessage": "{count, plural, other {# ngày còn lại}}"
+	},
+	"dashboard.certificates-hint": {
+		"defaultMessage": "Chứng chỉ đã hết hạn, và các chứng chỉ không phải Let's Encrypt hết hạn trong vòng 60 ngày"
+	},
+	"dashboard.section-error.hint": {
+		"defaultMessage": "Phần còn lại của trang vẫn ổn. Chi tiết kỹ thuật: {message}"
+	},
+	"dashboard.section-error.title": {
+		"defaultMessage": "Không thể hiển thị mục này"
 	},
 	"dead-host": {
 		"defaultMessage": "Máy chủ 404"
@@ -395,6 +416,9 @@
 	"enabled": {
 		"defaultMessage": "Đã bật"
 	},
+	"error.2fa-required": {
+		"defaultMessage": "Tài khoản này yêu cầu xác thực hai yếu tố. Hãy bật trong hồ sơ của bạn hoặc liên hệ quản trị viên."
+	},
 	"error.access.at-least-one": {
 		"defaultMessage": "Cần ít nhất một tài khoản xác thực hoặc một quy tắc truy cập"
 	},
@@ -434,11 +458,29 @@
 	"expires.on": {
 		"defaultMessage": "Hết hạn: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Fork dự án này trên Github"
+	"footer.copyright": {
+		"defaultMessage": "© {year} Proxywarden — bảo lưu mọi quyền."
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Bạn có các thay đổi chưa được lưu. Bạn có chắc chắn muốn hủy bỏ chúng không?"
+	},
+	"host.country-allow": {
+		"defaultMessage": "Mã quốc gia được PHÉP (danh sách trắng)"
+	},
+	"host.country-allow-hint": {
+		"defaultMessage": "Chỉ khách từ các quốc gia này mới truy cập được host. ISO 3166-1 alpha-2, cách nhau bằng dấu phẩy (vd. IT, DE). Cần cơ sở dữ liệu GeoLite2 Country — cho đến lúc đó quy tắc được lưu nhưng chưa áp dụng."
+	},
+	"host.country-deny": {
+		"defaultMessage": "Quốc gia bị chặn"
+	},
+	"host.country-deny-hint": {
+		"defaultMessage": "Mã ISO 3166-1 alpha-2, cách nhau bằng dấu phẩy (vd. IT, CN, RU). Cần cơ sở dữ liệu GeoLite2 Country — cho đến lúc đó quy tắc được lưu nhưng chưa áp dụng."
+	},
+	"host.country-list-mode": {
+		"defaultMessage": "Chế độ danh sách quốc gia"
+	},
+	"host.country-list-mode-hint": {
+		"defaultMessage": "Deny (mặc định) chặn các quốc gia được liệt kê; allow là danh sách trắng — khách KHÔNG có trong danh sách bị chặn. Danh sách allow rỗng bị API từ chối."
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Chặn các hoạt động khai thác phổ biến"
@@ -453,10 +495,10 @@
 		"defaultMessage": "Giao thức"
 	},
 	"host.flags.waf-block": {
-		"defaultMessage": "WAF Blocking"
+		"defaultMessage": "Chặn bằng WAF"
 	},
 	"host.flags.waf-detect": {
-		"defaultMessage": "WAF Detection Only"
+		"defaultMessage": "WAF: chỉ phát hiện"
 	},
 	"host.flags.websockets-upgrade": {
 		"defaultMessage": "Hỗ trợ Websockets"
@@ -466,6 +508,12 @@
 	},
 	"host.forward-scheme": {
 		"defaultMessage": "Giao thức"
+	},
+	"host.max-body-size": {
+		"defaultMessage": "Kích thước tải lên tối đa"
+	},
+	"host.max-body-size-hint": {
+		"defaultMessage": "client_max_body_size của nginx cho host này (vd. 32m, 1g; 0 tắt kiểm tra). Để trống cho mặc định của nginx (1m)."
 	},
 	"hosts": {
 		"defaultMessage": "Máy chủ"
@@ -548,14 +596,83 @@
 	"logs.source": {
 		"defaultMessage": "Nguồn"
 	},
+	"logs.source.default": {
+		"defaultMessage": "Trang web mặc định"
+	},
 	"logs.source.system": {
 		"defaultMessage": "Hệ thống"
 	},
 	"logs.source.waf": {
-		"defaultMessage": "WAF Audit"
+		"defaultMessage": "Kiểm toán WAF"
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Chỉ hiển thị phần mới nhất của tệp này."
+	},
+	"metrics": {
+		"defaultMessage": "Số liệu"
+	},
+	"metrics.2xx": {
+		"defaultMessage": "2xx phản hồi"
+	},
+	"metrics.3xx": {
+		"defaultMessage": "3xx phản hồi"
+	},
+	"metrics.4xx": {
+		"defaultMessage": "4xx phản hồi"
+	},
+	"metrics.5xx": {
+		"defaultMessage": "5xx phản hồi"
+	},
+	"metrics.bandwidth-out": {
+		"defaultMessage": "Băng thông (ra)"
+	},
+	"metrics.hosts": {
+		"defaultMessage": "Lưu lượng theo từng host"
+	},
+	"metrics.no-data": {
+		"defaultMessage": "Chưa có vùng lưu lượng — bộ đếm bắt đầu từ yêu cầu đầu tiên."
+	},
+	"metrics.requests-sec": {
+		"defaultMessage": "Yêu cầu mỗi giây"
+	},
+	"metrics.since-boot": {
+		"defaultMessage": "Cộng dồn từ khi nginx khởi động (mỗi lần tải lại sẽ đặt lại)"
+	},
+	"metrics.status-codes": {
+		"defaultMessage": "Mã trạng thái"
+	},
+	"metrics.total-requests": {
+		"defaultMessage": "Tổng số yêu cầu"
+	},
+	"metrics.visibility": {
+		"defaultMessage": "Hiển thị"
+	},
+	"metrics.waf": {
+		"defaultMessage": "Hoạt động WAF"
+	},
+	"metrics.waf-blocked": {
+		"defaultMessage": "Yêu cầu bị chặn"
+	},
+	"metrics.waf-flagged": {
+		"defaultMessage": "Yêu cầu bị gắn cờ"
+	},
+	"metrics.waf-hint": {
+		"defaultMessage": "Các sự kiện nhật ký kiểm toán gần đây. ID quy tắc khớp với các mục trong nhật ký kiểm toán WAF — loại trừ báo động giả trong Cài đặt → Tinh chỉnh WAF."
+	},
+	"metrics.waf-hits": {
+		"defaultMessage": "Lượt khớp"
+	},
+	"metrics.waf-message": {
+		"defaultMessage": "Thông điệp"
+	},
+	"metrics.waf-rule": {
+		"defaultMessage": "ID quy tắc"
+	},
+	"metrics.window-30m": {
+		"defaultMessage": "30 phút qua (cuộn — tự điền khi trang còn mở)"
+	},
+	"metrics.zones": {
+		"defaultMessage": "Vùng lưu lượng"
 	},
 	"nginx-config.label": {
 		"defaultMessage": "Cấu hình Nginx tùy chỉnh"
@@ -592,6 +709,9 @@
 	},
 	"notification.object-saved": {
 		"defaultMessage": "{object} đã được lưu"
+	},
+	"notification.object-unbanned": {
+		"defaultMessage": "Đã giải phóng {object}"
 	},
 	"notification.success": {
 		"defaultMessage": "Thành công"
@@ -695,6 +815,111 @@
 	"public": {
 		"defaultMessage": "Công khai"
 	},
+	"recidive": {
+		"defaultMessage": "IP bị chặn"
+	},
+	"recidive.ban.action": {
+		"defaultMessage": "Chặn"
+	},
+	"recidive.ban.hint": {
+		"defaultMessage": "Ghi đè của người vận hành: IP/CIDR mà bộ phát hiện chưa chặn (hoặc chưa từng), nhưng bạn muốn chặn ngay."
+	},
+	"recidive.ban.hours": {
+		"defaultMessage": "Giờ"
+	},
+	"recidive.ban.title": {
+		"defaultMessage": "Chặn thủ công"
+	},
+	"recidive.block": {
+		"defaultMessage": "Địa chỉ IP"
+	},
+	"recidive.blocks.empty": {
+		"defaultMessage": "Không có chặn nào — cửa sổ sạch."
+	},
+	"recidive.blocks.hint": {
+		"defaultMessage": "Các IP liên tục kích hoạt ModSecurity (chấm điểm theo cửa sổ: bị gắn cờ = 1 điểm, bị chặn = 3 điểm)."
+	},
+	"recidive.blocks.title": {
+		"defaultMessage": "Đang bị chặn"
+	},
+	"recidive.blocks.total": {
+		"defaultMessage": "{count, plural, other {# blok đang hoạt động}}"
+	},
+	"recidive.check": {
+		"defaultMessage": "Kiểm tra của bộ phát hiện"
+	},
+	"recidive.check.now": {
+		"defaultMessage": "Chạy kiểm tra ngay"
+	},
+	"recidive.col.blocked": {
+		"defaultMessage": "Bị chặn"
+	},
+	"recidive.col.expires": {
+		"defaultMessage": "Hết hạn sau"
+	},
+	"recidive.col.hits": {
+		"defaultMessage": "Lượt khớp"
+	},
+	"recidive.col.ip": {
+		"defaultMessage": "Địa chỉ IP"
+	},
+	"recidive.col.lastSeen": {
+		"defaultMessage": "Lần cuối thấy"
+	},
+	"recidive.col.strikes": {
+		"defaultMessage": "Lần vi phạm"
+	},
+	"recidive.col.tier": {
+		"defaultMessage": "Cấp"
+	},
+	"recidive.detector.enabled": {
+		"defaultMessage": "Bật bộ phát hiện"
+	},
+	"recidive.detector.hint": {
+		"defaultMessage": "Chấm điểm các sự kiện ModSecurity theo IP nguồn (bị gắn cờ = 1 điểm, bị chặn = 3 điểm) và chặn các nguồn vượt ngưỡng. Mặc định không bật."
+	},
+	"recidive.detector.threshold": {
+		"defaultMessage": "Ngưỡng (điểm)"
+	},
+	"recidive.detector.title": {
+		"defaultMessage": "Bộ phát hiện"
+	},
+	"recidive.detector.ttl1": {
+		"defaultMessage": "TTL lần vi phạm 1 (h)"
+	},
+	"recidive.detector.ttl2": {
+		"defaultMessage": "TTL lần vi phạm 2 (h)"
+	},
+	"recidive.detector.ttl3": {
+		"defaultMessage": "TTL lần vi phạm 3+ (h)"
+	},
+	"recidive.detector.window": {
+		"defaultMessage": "Cửa sổ (phút)"
+	},
+	"recidive.expired": {
+		"defaultMessage": "đang hết hạn"
+	},
+	"recidive.title": {
+		"defaultMessage": "Bảo vệ tái phạm — IP bị chặn"
+	},
+	"recidive.unban": {
+		"defaultMessage": "Bỏ chặn"
+	},
+	"recidive.whitelist": {
+		"defaultMessage": "Danh sách trắng"
+	},
+	"recidive.whitelist.empty": {
+		"defaultMessage": "Trống — bộ phát hiện chỉ bảo vệ các dải riêng tư theo mặc định."
+	},
+	"recidive.whitelist.entry": {
+		"defaultMessage": "IP / CIDR / ký tự đại diện"
+	},
+	"recidive.whitelist.hint": {
+		"defaultMessage": "Các IP, CIDR và ký tự đại diện (198.51.100.*) mà bộ phát hiện luôn bỏ qua. Dải riêng tư được bỏ qua theo thiết kế."
+	},
+	"recidive.whitelist.title": {
+		"defaultMessage": "Danh sách trắng — không bao giờ bị chặn"
+	},
 	"redirection-host": {
 		"defaultMessage": "Máy chủ chuyển hướng"
 	},
@@ -767,6 +992,81 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Chuyển hướng"
 	},
+	"settings.ldap.basedn": {
+		"defaultMessage": "DN cơ sở"
+	},
+	"settings.ldap.binddn": {
+		"defaultMessage": "DN ràng buộc"
+	},
+	"settings.ldap.binddn-hint": {
+		"defaultMessage": "Tài khoản dịch vụ dùng để tìm người dùng. Để trống cho ràng buộc ẩn danh."
+	},
+	"settings.ldap.bindpassword": {
+		"defaultMessage": "Mật khẩu ràng buộc"
+	},
+	"settings.ldap.enabled": {
+		"defaultMessage": "Bật đăng nhập LDAP"
+	},
+	"settings.ldap.enabled-hint": {
+		"defaultMessage": "Tài khoản cục bộ luôn hoạt động, ngay cả khi máy chủ LDAP không thể truy cập."
+	},
+	"settings.ldap.filter": {
+		"defaultMessage": "Bộ lọc tìm kiếm người dùng"
+	},
+	"settings.ldap.filter-hint": {
+		"defaultMessage": "{username} được thay bằng danh tính đăng nhập. Active Directory: (userPrincipalName={username})"
+	},
+	"settings.ldap.nav": {
+		"defaultMessage": "Xác thực LDAP"
+	},
+	"settings.ldap.provision": {
+		"defaultMessage": "Tạo người dùng ở lần đăng nhập đầu tiên"
+	},
+	"settings.ldap.provision-hint": {
+		"defaultMessage": "Người dùng LDAP được tạo cục bộ với vai trò 'user'; quyền có thể sửa sau."
+	},
+	"settings.ldap.starttls": {
+		"defaultMessage": "Dùng StartTLS"
+	},
+	"settings.ldap.url": {
+		"defaultMessage": "URL máy chủ LDAP"
+	},
+	"settings.ldap.visibility": {
+		"defaultMessage": "Hiển thị mặc định"
+	},
+	"settings.security.2fa-required": {
+		"defaultMessage": "Yêu cầu 2FA cho đăng nhập không phải quản trị viên"
+	},
+	"settings.security.2fa-required-hint": {
+		"defaultMessage": "Khi bật, người dùng không có xác thực hai yếu tố không thể đăng nhập. Quản trị viên được miễn. Hãy yêu cầu người dùng bật 2FA trong hồ sơ TRƯỚC khi bật mục này."
+	},
+	"settings.security.nav": {
+		"defaultMessage": "Bảo mật"
+	},
+	"settings.waf.add": {
+		"defaultMessage": "Thêm"
+	},
+	"settings.waf.exclusions": {
+		"defaultMessage": "Loại trừ quy tắc"
+	},
+	"settings.waf.exclusions-hint": {
+		"defaultMessage": "SecRuleRemoveById cho mỗi quy tắc — các ID xuất hiện trong nhật ký kiểm toán WAF cạnh mỗi yêu cầu bị gắn cờ. Áp dụng toàn cục cho cả hai chế độ động cơ; nginx tải lại khi lưu."
+	},
+	"settings.waf.nav": {
+		"defaultMessage": "Tinh chỉnh WAF"
+	},
+	"settings.waf.paranoia": {
+		"defaultMessage": "Mức paranoia của CRS"
+	},
+	"settings.waf.paranoia-hint": {
+		"defaultMessage": "Mức cao hơn kiểm tra nhiều quy tắc hơn: nhạy hơn, nhiều báo động giả hơn. Tinh chỉnh loại trừ khi nâng mức."
+	},
+	"settings.waf.rule-id-duplicate": {
+		"defaultMessage": "ID quy tắc này đã được loại trừ"
+	},
+	"settings.waf.rule-id-invalid": {
+		"defaultMessage": "ID quy tắc phải là số có 5-6 chữ số"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Bắt đầu bằng cách tạo tài khoản quản trị viên."
 	},
@@ -778,6 +1078,21 @@
 	},
 	"ssl-certificate": {
 		"defaultMessage": "Chứng chỉ SSL"
+	},
+	"static-host": {
+		"defaultMessage": "Máy chủ tĩnh"
+	},
+	"static-host.document-root": {
+		"defaultMessage": "Thư mục gốc tài liệu"
+	},
+	"static-host.document-root-hint": {
+		"defaultMessage": "Tùy chọn: đường dẫn tuyệt đối trong container đến cây thư mục được gắn (vd. một volume). Khi được đặt, nó được phục vụ thay cho nội dung bên dưới."
+	},
+	"static-hosts": {
+		"defaultMessage": "Các máy chủ tĩnh"
+	},
+	"static-hosts.count": {
+		"defaultMessage": "{count} {count, plural, other {máy chủ tĩnh}}"
 	},
 	"stream": {
 		"defaultMessage": "Luồng TCP/UDP"
@@ -806,11 +1121,17 @@
 	"test": {
 		"defaultMessage": "Kiểm tra"
 	},
-	"update-available": {
-		"defaultMessage": "Đã có bản cập nhật: {latestVersion}"
-	},
 	"user": {
 		"defaultMessage": "Người dùng"
+	},
+	"user.avatar.remove": {
+		"defaultMessage": "Xóa ảnh đại diện"
+	},
+	"user.avatar.reset": {
+		"defaultMessage": "Đặt lại ảnh đại diện"
+	},
+	"user.avatar.upload": {
+		"defaultMessage": "Tải lên ảnh đại diện"
 	},
 	"user.change-password": {
 		"defaultMessage": "Đổi mật khẩu"

@@ -140,6 +140,9 @@
 	"action.renew": {
 		"defaultMessage": "Uuenda"
 	},
+	"action.update": {
+		"defaultMessage": "Uuenda"
+	},
 	"action.view-details": {
 		"defaultMessage": "Vaata üksikasju"
 	},
@@ -187,6 +190,9 @@
 	},
 	"certificates.custom": {
 		"defaultMessage": "Kohandatud sertifikaat"
+	},
+	"certificates.custom.update-hint": {
+		"defaultMessage": "Vali uuendatud sertifikaat ja võti: need asendavad praegused failid ja aegumiskuupäev uueneb automaatselt."
 	},
 	"certificates.custom.warning": {
 		"defaultMessage": "Parooliga kaitstud võtmefaile ei toetata."
@@ -335,6 +341,21 @@
 	"dashboard": {
 		"defaultMessage": "Töölaud"
 	},
+	"dashboard.cert-expired": {
+		"defaultMessage": "Aegunenud"
+	},
+	"dashboard.cert-expiry": {
+		"defaultMessage": "{count, plural, one {# päev jäänud} other {# päeva jäänud}}"
+	},
+	"dashboard.certificates-hint": {
+		"defaultMessage": "Aegunud sertifikaadid ja mitt-Let's Encrypt sertifikaadid, mis aeguvad 60 päeva jooksul"
+	},
+	"dashboard.section-error.hint": {
+		"defaultMessage": "Ülejäänud leht on korras. Tehniline üksikas: {message}"
+	},
+	"dashboard.section-error.title": {
+		"defaultMessage": "Seda jaotist ei saanud kuvada"
+	},
 	"dead-host": {
 		"defaultMessage": "404-host"
 	},
@@ -395,6 +416,9 @@
 	"enabled": {
 		"defaultMessage": "Sees"
 	},
+	"error.2fa-required": {
+		"defaultMessage": "See konto nõuab kaheastmelist autentimist. Luba see oma profiilis või võta ühendust administraatoriga."
+	},
 	"error.access.at-least-one": {
 		"defaultMessage": "Vaja on vähemalt ühte kasutajat või juurdepääsureeglit"
 	},
@@ -434,11 +458,29 @@
 	"expires.on": {
 		"defaultMessage": "Aegub: {date}"
 	},
-	"footer.github-fork": {
-		"defaultMessage": "Tee GitHubis fork"
+	"footer.copyright": {
+		"defaultMessage": "© {year} Proxywarden — kõik õigused kaitstud."
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Sul on salvestamata muudatusi. Kas oled kindel, et soovid need tühistada?"
+	},
+	"host.country-allow": {
+		"defaultMessage": "Riigikoodid, mida LUBADA (valge nimekiri)"
+	},
+	"host.country-allow-hint": {
+		"defaultMessage": "Ainult nende riikide külastajad pääsevad hostile. ISO 3166-1 alpha-2, komadega eraldatud (nt IT, DE). Vajab GeoLite2 Country DB-d — kuni selle puudumiseni on reegel salvestatud, kuid puhkab."
+	},
+	"host.country-deny": {
+		"defaultMessage": "Keela riigid"
+	},
+	"host.country-deny-hint": {
+		"defaultMessage": "ISO 3166-1 alpha-2 koodid, komadega eraldatud (nt IT, CN, RU). Vajab GeoLite2 Country DB-d — kuni selle puudumiseni on reegel salvestatud, kuid puhkab."
+	},
+	"host.country-list-mode": {
+		"defaultMessage": "Riigiloendi režiim"
+	},
+	"host.country-list-mode-hint": {
+		"defaultMessage": "Deny (vaikimisi) blokeerib loetletud riigid; allow on valge nimekiri — külastajad, kes EI ole loendis, blokeeritakse. Tühja allow-loendit API ei aktsepteeri."
 	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokeeri levinud ründed"
@@ -453,10 +495,10 @@
 		"defaultMessage": "Protokollid"
 	},
 	"host.flags.waf-block": {
-		"defaultMessage": "WAF Blocking"
+		"defaultMessage": "WAF blokeerimine"
 	},
 	"host.flags.waf-detect": {
-		"defaultMessage": "WAF Detection Only"
+		"defaultMessage": "WAF: ainult tuvastus"
 	},
 	"host.flags.websockets-upgrade": {
 		"defaultMessage": "Websocketi tugi"
@@ -466,6 +508,12 @@
 	},
 	"host.forward-scheme": {
 		"defaultMessage": "Skeem"
+	},
+	"host.max-body-size": {
+		"defaultMessage": "Maksimaalne üleslaaditav suurus"
+	},
+	"host.max-body-size-hint": {
+		"defaultMessage": "Selle hosti nginx client_max_body_size (nt 32m, 1g; 0 keelab kontrolli). Jäta tühjaks nginx vaikimisi (1m) jaoks."
 	},
 	"hosts": {
 		"defaultMessage": "Hostid"
@@ -548,14 +596,83 @@
 	"logs.source": {
 		"defaultMessage": "Allikas"
 	},
+	"logs.source.default": {
+		"defaultMessage": "Vaikesait"
+	},
 	"logs.source.system": {
 		"defaultMessage": "Süsteem"
 	},
 	"logs.source.waf": {
-		"defaultMessage": "WAF Audit"
+		"defaultMessage": "WAF-i audit"
 	},
 	"logs.truncated-warning": {
 		"defaultMessage": "Kuvatakse ainult faili kõige uuem osa."
+	},
+	"metrics": {
+		"defaultMessage": "Mõõdikud"
+	},
+	"metrics.2xx": {
+		"defaultMessage": "2xx vastused"
+	},
+	"metrics.3xx": {
+		"defaultMessage": "3xx vastused"
+	},
+	"metrics.4xx": {
+		"defaultMessage": "4xx vastused"
+	},
+	"metrics.5xx": {
+		"defaultMessage": "5xx vastused"
+	},
+	"metrics.bandwidth-out": {
+		"defaultMessage": "Ribalaius (välja)"
+	},
+	"metrics.hosts": {
+		"defaultMessage": "Liiklus hosti kohta"
+	},
+	"metrics.no-data": {
+		"defaultMessage": "Liiklustsoone veel pole — loendurid käivituvad esimese päringuga."
+	},
+	"metrics.requests-sec": {
+		"defaultMessage": "Päringuid sekundis"
+	},
+	"metrics.since-boot": {
+		"defaultMessage": "Kogusumma alates nginx käivitamisest (iga ümberlaadimine nullib selle)"
+	},
+	"metrics.status-codes": {
+		"defaultMessage": "Staatuse koodid"
+	},
+	"metrics.total-requests": {
+		"defaultMessage": "Päringuid kokku"
+	},
+	"metrics.visibility": {
+		"defaultMessage": "Nähtavus"
+	},
+	"metrics.waf": {
+		"defaultMessage": "WAF-i tegevus"
+	},
+	"metrics.waf-blocked": {
+		"defaultMessage": "Blokeeritud päringud"
+	},
+	"metrics.waf-flagged": {
+		"defaultMessage": "Märgitud päringud"
+	},
+	"metrics.waf-hint": {
+		"defaultMessage": "Viimased auditilogi sündmused. Reegli-ID-d vastavad WAF-i auditilogi kirjetele — välista valehäired jaotises Settings → WAF Tuning."
+	},
+	"metrics.waf-hits": {
+		"defaultMessage": "Tabamused"
+	},
+	"metrics.waf-message": {
+		"defaultMessage": "Sõnum"
+	},
+	"metrics.waf-rule": {
+		"defaultMessage": "Reegli ID"
+	},
+	"metrics.window-30m": {
+		"defaultMessage": "Viimased 30 minutit (libisev — täitub, kuni leht on avatud)"
+	},
+	"metrics.zones": {
+		"defaultMessage": "Liiklustsoonid"
 	},
 	"nginx-config.label": {
 		"defaultMessage": "Kohandatud Nginx seadistus"
@@ -592,6 +709,9 @@
 	},
 	"notification.object-saved": {
 		"defaultMessage": "{object} on salvestatud"
+	},
+	"notification.object-unbanned": {
+		"defaultMessage": "{object} vabastatud"
 	},
 	"notification.success": {
 		"defaultMessage": "Korras"
@@ -695,6 +815,111 @@
 	"public": {
 		"defaultMessage": "Avalik"
 	},
+	"recidive": {
+		"defaultMessage": "Blokeeritud IP-d"
+	},
+	"recidive.ban.action": {
+		"defaultMessage": "Blokeeri"
+	},
+	"recidive.ban.hint": {
+		"defaultMessage": "Operaatori ülekirjutus: IP/CIDR, mida tuvastaja (veel) ei blokeerinud, kuid soovid kohe välja saata."
+	},
+	"recidive.ban.hours": {
+		"defaultMessage": "Tunnid"
+	},
+	"recidive.ban.title": {
+		"defaultMessage": "Käsitsi blokeerimine"
+	},
+	"recidive.block": {
+		"defaultMessage": "IP-aadress"
+	},
+	"recidive.blocks.empty": {
+		"defaultMessage": "Blokeeringuid pole — aken on puhas."
+	},
+	"recidive.blocks.hint": {
+		"defaultMessage": "IP-d, mis pidevalt käivitavad ModSecurity (punktid aknas: märgitud = 1 pt, blokeeritud = 3 pt)."
+	},
+	"recidive.blocks.title": {
+		"defaultMessage": "Praegu blokeeritud"
+	},
+	"recidive.blocks.total": {
+		"defaultMessage": "{count, plural, one {# aktiivne blokeering} other {# aktiivset blokeeringut}}"
+	},
+	"recidive.check": {
+		"defaultMessage": "Tuvastaja kontroll"
+	},
+	"recidive.check.now": {
+		"defaultMessage": "Käivita kontroll kohe"
+	},
+	"recidive.col.blocked": {
+		"defaultMessage": "Blokeeritud"
+	},
+	"recidive.col.expires": {
+		"defaultMessage": "Aegub"
+	},
+	"recidive.col.hits": {
+		"defaultMessage": "Tabamused"
+	},
+	"recidive.col.ip": {
+		"defaultMessage": "IP-aadress"
+	},
+	"recidive.col.lastSeen": {
+		"defaultMessage": "Viimati nähtud"
+	},
+	"recidive.col.strikes": {
+		"defaultMessage": "Rikkumised"
+	},
+	"recidive.col.tier": {
+		"defaultMessage": "Aste"
+	},
+	"recidive.detector.enabled": {
+		"defaultMessage": "Luba tuvastaja"
+	},
+	"recidive.detector.hint": {
+		"defaultMessage": "Punktib ModSecurity sündmused allika-IP järgi (märgitud = 1 pt, blokeeritud = 3 pt) ja keelab lävendit ületavad allikad. Vaikimisi kasutuselt väljas."
+	},
+	"recidive.detector.threshold": {
+		"defaultMessage": "Lävend (punktid)"
+	},
+	"recidive.detector.title": {
+		"defaultMessage": "Tuvastaja"
+	},
+	"recidive.detector.ttl1": {
+		"defaultMessage": "TTL 1. rikkumine (h)"
+	},
+	"recidive.detector.ttl2": {
+		"defaultMessage": "TTL 2. rikkumine (h)"
+	},
+	"recidive.detector.ttl3": {
+		"defaultMessage": "TTL 3.+ rikkumine (h)"
+	},
+	"recidive.detector.window": {
+		"defaultMessage": "Aken (minutit)"
+	},
+	"recidive.expired": {
+		"defaultMessage": "aegub"
+	},
+	"recidive.title": {
+		"defaultMessage": "Kordusrikkujate kaitse — blokeeritud IP-d"
+	},
+	"recidive.unban": {
+		"defaultMessage": "Eemalda blokeering"
+	},
+	"recidive.whitelist": {
+		"defaultMessage": "Valge nimekiri"
+	},
+	"recidive.whitelist.empty": {
+		"defaultMessage": "Tühi — vaikimisi kaitseb tuvastaja ainult privaatseid vahemikke."
+	},
+	"recidive.whitelist.entry": {
+		"defaultMessage": "IP / CIDR / metamärk"
+	},
+	"recidive.whitelist.hint": {
+		"defaultMessage": "IP-d, CIDR-id ja metamärgid (198.51.100.*), mille tuvastaja alati vahele jätab. Privaatsed vahemikud jäetakse vahele tahtlikult."
+	},
+	"recidive.whitelist.title": {
+		"defaultMessage": "Valge nimekiri — ei blokeerita kunagi"
+	},
 	"redirection-host": {
 		"defaultMessage": "Ümbersuunamishost"
 	},
@@ -767,6 +992,81 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Ümbersuunamine"
 	},
+	"settings.ldap.basedn": {
+		"defaultMessage": "Baas-DN"
+	},
+	"settings.ldap.binddn": {
+		"defaultMessage": "Sidumise DN"
+	},
+	"settings.ldap.binddn-hint": {
+		"defaultMessage": "Teenuskonto kasutajate otsimiseks. Jäta tühjaks anonüümse sidumise jaoks."
+	},
+	"settings.ldap.bindpassword": {
+		"defaultMessage": "Sidumise parool"
+	},
+	"settings.ldap.enabled": {
+		"defaultMessage": "Luba LDAP sisselogimine"
+	},
+	"settings.ldap.enabled-hint": {
+		"defaultMessage": "Kohalikud kontod töötavad alati, isegi kui LDAP-server pole kättesaadav."
+	},
+	"settings.ldap.filter": {
+		"defaultMessage": "Kasutajate otsingufilter"
+	},
+	"settings.ldap.filter-hint": {
+		"defaultMessage": "{username} asendatakse sisselogimise identiteediga. Active Directory: (userPrincipalName={username})"
+	},
+	"settings.ldap.nav": {
+		"defaultMessage": "LDAP autentimine"
+	},
+	"settings.ldap.provision": {
+		"defaultMessage": "Loo kasutajad esimesel sisselogimisel"
+	},
+	"settings.ldap.provision-hint": {
+		"defaultMessage": "LDAP-kasutajad luuakse kohapeal rolliga 'user'; õigusi saab hiljem muuta."
+	},
+	"settings.ldap.starttls": {
+		"defaultMessage": "Kasuta StartTLS-i"
+	},
+	"settings.ldap.url": {
+		"defaultMessage": "LDAP-serveri URL"
+	},
+	"settings.ldap.visibility": {
+		"defaultMessage": "Vaikimisi nähtavus"
+	},
+	"settings.security.2fa-required": {
+		"defaultMessage": "Nõua 2FA-d mitte-admini sisselogimistel"
+	},
+	"settings.security.2fa-required-hint": {
+		"defaultMessage": "Kui sees, ei saa kaheastmelise autentimiseta kasutajad sisse logida. Administraatorid on vabastatud. Pane kasutajad 2FA enne selle sisselülitamist profiilis aktiveerima."
+	},
+	"settings.security.nav": {
+		"defaultMessage": "Turvalisus"
+	},
+	"settings.waf.add": {
+		"defaultMessage": "Lisa"
+	},
+	"settings.waf.exclusions": {
+		"defaultMessage": "Reeglite välistused"
+	},
+	"settings.waf.exclusions-hint": {
+		"defaultMessage": "SecRuleRemoveById reegli kohta — ID-d ilmuvad WAF-i auditilokis iga märgitud päringu kõrval. Rakendatakse üldiselt mõlemale mootorirežiimile; salvestamisel laaditakse nginx ümber."
+	},
+	"settings.waf.nav": {
+		"defaultMessage": "WAF-i häälestus"
+	},
+	"settings.waf.paranoia": {
+		"defaultMessage": "CRS paranoia tase"
+	},
+	"settings.waf.paranoia-hint": {
+		"defaultMessage": "Kõrgemad tasemed kontrollivad rohkem reegleid: rohkem tundlikkust, rohkem valehäireid. Tõstmisel häälesta välistused."
+	},
+	"settings.waf.rule-id-duplicate": {
+		"defaultMessage": "See reegli ID on juba välistatud"
+	},
+	"settings.waf.rule-id-invalid": {
+		"defaultMessage": "Reegli ID peab olema 5–6-kohaline number"
+	},
 	"setup.preamble": {
 		"defaultMessage": "Alustuseks loo endale administraatori konto."
 	},
@@ -778,6 +1078,21 @@
 	},
 	"ssl-certificate": {
 		"defaultMessage": "SSL-sertifikaat"
+	},
+	"static-host": {
+		"defaultMessage": "Staatiline host"
+	},
+	"static-host.document-root": {
+		"defaultMessage": "Dokumendijuur"
+	},
+	"static-host.document-root-hint": {
+		"defaultMessage": "Valikuline: absoluutne tee konteineris monteeritud kataloogipuuni (nt köide). Kui määratud, serveeritakse seda alloleva sisu asemel."
+	},
+	"static-hosts": {
+		"defaultMessage": "Staatilised hostid"
+	},
+	"static-hosts.count": {
+		"defaultMessage": "{count} {count, plural, one {staatiline host} other {staatilist hosti}}"
 	},
 	"stream": {
 		"defaultMessage": "Voog"
@@ -806,11 +1121,17 @@
 	"test": {
 		"defaultMessage": "Testi"
 	},
-	"update-available": {
-		"defaultMessage": "Uuendus saadaval: {latestVersion}"
-	},
 	"user": {
 		"defaultMessage": "Kasutaja"
+	},
+	"user.avatar.remove": {
+		"defaultMessage": "Eemalda avatar"
+	},
+	"user.avatar.reset": {
+		"defaultMessage": "Lähtesta avatar"
+	},
+	"user.avatar.upload": {
+		"defaultMessage": "Laadi avatar üles"
 	},
 	"user.change-password": {
 		"defaultMessage": "Muuda parooli"
