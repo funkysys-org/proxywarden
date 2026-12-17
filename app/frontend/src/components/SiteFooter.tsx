@@ -22,9 +22,8 @@ export function SiteFooter() {
 								<T id="footer.copyright" tData={{ year: String(new Date().getFullYear()) }} />
 							</li>
 							<li className="list-inline-item">
-								Theme by{" "}
-								<a href="https://tabler.io" rel="noreferrer" target="_blank" className="link-secondary">
-									Tabler
+								<a href="https://github.com/funkysys-org/proxywarden" rel="noreferrer" target="_blank" className="link-secondary">
+									GitHub
 								</a>
 							</li>
 							<li className="list-inline-item">{getVersion()}</li>
