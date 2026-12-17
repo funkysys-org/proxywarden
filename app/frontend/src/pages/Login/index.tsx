@@ -54,7 +54,7 @@ function TwoFactorForm() {
 											autoComplete="one-time-code"
 											required
 											maxLength={20}
-											className={`form-control ${form.errors.code && form.touched.code ? "is-invalid" : ""}`}
+											className={`form-control pw-otp ${form.errors.code && form.touched.code ? "is-invalid" : ""}`}
 											placeholder={intl.formatMessage({ id: "login.2fa-code-placeholder" })}
 										/>
 										<div className="invalid-feedback">{form.errors.code}</div>
@@ -66,7 +66,7 @@ function TwoFactorForm() {
 							<Button type="button" fullWidth onClick={cancelTwoFactor} disabled={isSubmitting}>
 								<T id="cancel" />
 							</Button>
-							<Button type="submit" fullWidth color="azure" isLoading={isSubmitting}>
+							<Button type="submit" fullWidth actionType="primary" isLoading={isSubmitting}>
 								<T id="login.2fa-verify" />
 							</Button>
 						</div>
@@ -155,7 +155,7 @@ function LoginForm() {
 							</Field>
 						</div>
 						<div className="form-footer">
-							<Button type="submit" fullWidth color="azure" isLoading={isSubmitting}>
+							<Button type="submit" fullWidth actionType="primary" isLoading={isSubmitting}>
 								<T id="sign-in" />
 							</Button>
 						</div>
@@ -179,21 +179,21 @@ export default function Login() {
 	};
 
 	return (
-		<Page className="page page-center">
+		<Page className="page page-center pw-grid">
 			<div className="container container-tight py-4">
 				<div className="d-flex justify-content-between align-items-center mb-4 ps-4 pe-3">
-					<img
-						className={styles.logo}
-						src="/images/brand-horizontal.svg"
-						alt="Proxywarden"
-					/>
+					<div className="d-flex align-items-center gap-2">
+					<img src="/images/logo-no-text.svg" alt="" width={36} height={36} />
+					<span className={`h3 mb-0 ${styles.brand}`}>Proxywarden</span>
+				</div>
 					<div className="d-flex align-items-center gap-1">
 						<LocalePicker />
 						<ThemeSwitcher />
 					</div>
 				</div>
 				<div className="card card-md">
-					<div className="card-body">{twoFactorChallenge ? <TwoFactorForm /> : <LoginForm />}</div>
+				<div className="card-status-top bg-teal" />
+				<div className="card-body">{twoFactorChallenge ? <TwoFactorForm /> : <LoginForm />}</div>
 				</div>
 				<div className="text-center text-secondary mt-3">{getVersion()}</div>
 			</div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
 	Bar,
 	BarChart,
+	CartesianGrid,
 	Cell,
 	Pie,
 	PieChart,
@@ -166,6 +167,7 @@ export const MetricsDashboard = () => {
 						<div className="card-body" style={{ height: 260 }}>
 							<ResponsiveContainer width="100%" height="100%">
 								<BarChart data={rateSeries}>
+									<CartesianGrid strokeOpacity={0.08} vertical={false} />
 									<XAxis dataKey="time" tick={{ fontSize: 10 }} />
 									<YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
 									<Tooltip />
@@ -196,6 +198,14 @@ export const MetricsDashboard = () => {
 									<Tooltip />
 								</PieChart>
 							</ResponsiveContainer>
+							<div className="d-flex flex-wrap justify-content-center gap-3 pt-3">
+								{statusData.map((entry) => (
+									<span key={entry.name} className="d-inline-flex align-items-center gap-1 small text-secondary">
+										<span className="pw-legend-dot" style={{ backgroundColor: STATUS_COLORS[entry.name] || "#999" }} />
+										{entry.name} ({entry.value.toLocaleString()})
+									</span>
+								))}
+							</div>
 						</div>
 					</div>
 				</div>
@@ -240,7 +250,7 @@ export const MetricsDashboard = () => {
 						<tbody>
 							{hostRows.map((row) => (
 								<tr key={row.name}>
-									<td>{row.name}</td>
+									<td className="pw-mono">{row.name}</td>
 									<td className="text-end">{row.requests.toLocaleString()}</td>
 									<td className="text-end text-success">{row["2xx"] || 0}</td>
 									<td className="text-end text-secondary">{row["3xx"] || 0}</td>

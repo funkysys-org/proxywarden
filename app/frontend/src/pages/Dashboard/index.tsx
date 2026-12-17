@@ -52,9 +52,10 @@ const Dashboard = () => {
 												</span>
 											</div>
 											<div className="col">
-												<div className="font-weight-medium">
-													<T id="proxy-hosts.count" data={{ count: hostReport?.proxy }} />
-												</div>
+												<div className="pw-count">{hostReport?.proxy ?? 0}</div>
+<div className="pw-count-label">
+												<T id="proxy-hosts" />
+											</div>
 											</div>
 										</div>
 									</div>
@@ -79,10 +80,10 @@ const Dashboard = () => {
 												</span>
 											</div>
 											<div className="col">
-												<T
-													id="redirection-hosts.count"
-													data={{ count: hostReport?.redirection }}
-												/>
+												<div className="pw-count">{hostReport?.redirection ?? 0}</div>
+<div className="pw-count-label">
+												<T id="redirection-hosts" />
+											</div>
 											</div>
 										</div>
 									</div>
@@ -107,7 +108,10 @@ const Dashboard = () => {
 												</span>
 											</div>
 											<div className="col">
-												<T id="streams.count" data={{ count: hostReport?.stream }} />
+												<div className="pw-count">{hostReport?.stream ?? 0}</div>
+<div className="pw-count-label">
+												<T id="streams" />
+											</div>
 											</div>
 										</div>
 									</div>
@@ -132,7 +136,10 @@ const Dashboard = () => {
 												</span>
 											</div>
 											<div className="col">
-												<T id="dead-hosts.count" data={{ count: hostReport?.dead }} />
+												<div className="pw-count">{hostReport?.dead ?? 0}</div>
+<div className="pw-count-label">
+												<T id="dead-hosts" />
+											</div>
 											</div>
 										</div>
 									</div>
@@ -157,7 +164,10 @@ const Dashboard = () => {
 												</span>
 											</div>
 											<div className="col">
-												<T id="static-hosts.count" data={{ count: hostReport?.static }} />
+												<div className="pw-count">{hostReport?.static ?? 0}</div>
+<div className="pw-count-label">
+												<T id="static-hosts" />
+											</div>
 											</div>
 										</div>
 									</div>
@@ -183,7 +193,10 @@ const Dashboard = () => {
 						<ul className="list-group list-group-flush">
 							{certRows.map((c) => (
 								<li key={c.id} className="list-group-item d-flex align-items-center">
-									<span className="me-auto">{c.niceName}</span>
+									<span className="me-auto">
+												<span className="d-block pw-mono">{c.niceName}</span>
+												<span className="small text-secondary">{c.provider}</span>
+											</span>
 									<span className={`badge bg-${c.severity}`}>
 										{c.days <= 0 ? (
 											<T id="dashboard.cert-expired" />

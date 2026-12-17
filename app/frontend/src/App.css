@@ -13,11 +13,20 @@
 	--tblr-backdrop-opacity: 0.8 !important;
 }
 
-/* proxywarden brand accent — :root:root outspecifies tabler's :root even
-   though tabler.min.css is dynamically imported after App.css */
+/* proxywarden brand accent — App.css loads before the dynamically imported
+   tabler.min.css, so the doubled :root outspecifies it. Theme-scoped primary:
+   light drops to 55% for WCAG AA (measured 4.60:1), dark keeps 60%. */
 :root:root {
 	--tblr-primary: oklch(60% 0.105 174deg);
-	--tblr-primary-rgb: 13, 148, 136;
+	--tblr-primary-rgb: 35, 148, 121; /* matches the oklch above (#239479) */
+}
+:root:root[data-bs-theme="light"] {
+	--tblr-primary: oklch(55% 0.105 174deg);
+	--tblr-primary-rgb: 0, 133, 107; /* #00856B, AA on light surfaces */
+}
+:root:root[data-bs-theme="dark"] {
+	--tblr-primary: oklch(60% 0.105 174deg);
+	--tblr-primary-rgb: 35, 148, 121;
 }
 
 [data-bs-theme="dark"] .modal-content {
@@ -30,7 +39,50 @@
 }
 
 .domain-name {
-	font-family: monospace;
+	font-family: var(--tblr-font-monospace);
+}
+
+/* Console Teal polish utilities (pixel spec NOTES.md) */
+.pw-mono {
+	font-family: var(--tblr-font-monospace);
+}
+
+html[data-bs-theme="light"] {
+	--pw-grid-dot: rgba(15, 23, 42, 0.08);
+}
+html[data-bs-theme="dark"] {
+	--pw-grid-dot: rgba(148, 163, 184, 0.12);
+}
+
+.pw-grid {
+	background-image: radial-gradient(var(--pw-grid-dot) 1px, transparent 1.2px);
+	background-size: 22px 22px;
+}
+
+.pw-otp {
+	font-family: var(--tblr-font-monospace);
+	font-size: 1.375rem;
+	letter-spacing: 0.38em;
+	text-align: center;
+}
+
+.pw-count {
+	font-size: 1.5rem;
+	line-height: 1.1;
+	margin: 0;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.pw-count-label {
+	font-size: 0.8125rem;
+}
+
+.pw-legend-dot {
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	display: inline-block;
 }
 
 .mr-1 {

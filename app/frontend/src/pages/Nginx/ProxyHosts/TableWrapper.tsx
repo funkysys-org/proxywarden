@@ -1,11 +1,11 @@
-import { IconHelp, IconSearch } from "@tabler/icons-react";
+import { IconHelp, IconPlus, IconSearch } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import Alert from "react-bootstrap/Alert";
 import { deleteProxyHost, toggleProxyHost } from "src/api/backend";
 import { Button, HasPermission, LoadingPage } from "src/components";
 import { useProxyHosts } from "src/hooks";
-import { T } from "src/locale";
+import { intl, T } from "src/locale";
 import { showDeleteConfirmModal, showHelpModal, showHostLogsModal, showProxyHostModal } from "src/modals";
 import { MANAGE, PROXY_HOSTS } from "src/modules/Permissions";
 import { showObjectSuccess } from "src/notifications";
@@ -51,7 +51,7 @@ export default function TableWrapper() {
 
 	return (
 		<div className="card mt-4">
-			<div className="card-status-top bg-lime" />
+			<div className="card-status-top bg-teal" />
 			<div className="card-table">
 				<div className="card-header">
 					<div className="row w-full">
@@ -69,24 +69,26 @@ export default function TableWrapper() {
 										</span>
 										<input
 											id="advanced-table-search"
-											type="text"
+											aria-label={intl.formatMessage({ id: "proxy-hosts" })}
+												type="text"
 											className="form-control form-control-sm"
 											autoComplete="off"
 											onChange={(e: any) => setSearch(e.target.value.toLowerCase().trim())}
 										/>
 									</div>
 								) : null}
-								<Button size="sm" onClick={() => showHelpModal("ProxyHosts", "lime")}>
+								<Button size="sm" onClick={() => showHelpModal("ProxyHosts", "teal")}>
 									<IconHelp size={20} />
 								</Button>
 								<HasPermission section={PROXY_HOSTS} permission={MANAGE} hideError>
 									{data?.length ? (
 										<Button
 											size="sm"
-											className="btn-lime"
-											onClick={() => showProxyHostModal("new")}
-										>
-											<T id="object.add" tData={{ object: "proxy-host" }} />
+											actionType="primary"
+												onClick={() => showProxyHostModal("new")}
+											>
+												<IconPlus size={16} className="me-1" />
+												<T id="object.add" tData={{ object: "proxy-host" }} />
 										</Button>
 									) : null}
 								</HasPermission>
