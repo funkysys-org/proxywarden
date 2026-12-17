@@ -7,7 +7,7 @@ import {
 	CertificateFormatter,
 	DomainsFormatter,
 	EmptyData,
-	GravatarFormatter,
+	UserFormatter,
 	HasPermission,
 	TrueFalseFormatter,
 } from "src/components";
@@ -44,7 +44,7 @@ export default function Table({
 				enableSorting: false,
 				cell: (info: any) => {
 					const value = info.getValue();
-					return <GravatarFormatter url={value ? value.avatar : ""} name={value ? value.name : ""} />;
+					return <UserFormatter owner={value} />;
 				},
 				meta: {
 					className: "w-1",

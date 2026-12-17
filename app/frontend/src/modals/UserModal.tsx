@@ -1,9 +1,12 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { IconUpload } from "@tabler/icons-react";
 import EasyModal, { type InnerModalProps } from "ez-modal-react";
 import { Field, Form } from "formik";
 import { useState } from "react";
 import { Alert } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
-import { Button, Loading } from "src/components";
+import { deleteUserAvatar, uploadUserAvatar } from "src/api/backend";
+import { Button, Loading, UserAvatar } from "src/components";
 import { FormModal } from "src/components/Form";
 import { useSetUser, useUser } from "src/hooks";
 import { intl, T } from "src/locale";
@@ -23,6 +26,53 @@ const UserModal = EasyModal.create(({ id, visible, remove }: Props) => {
 	const { mutate: setUser } = useSetUser();
 	const [errorMsg, setErrorMsg] = useState<string | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const queryClient = useQueryClient();
+	const [avatarBusy, setAvatarBusy] = useState(false);
+
+	const refreshAvatar = (userId: number) => {
+		queryClient.invalidateQueries({ queryKey: ["user-avatar", userId] });
+		queryClient.invalidateQueries({ queryKey: ["user", userId] });
+		queryClient.invalidateQueries({ queryKey: ["user", "me"] });
+		queryClient.invalidateQueries({ queryKey: ["users"] });
+	};
+
+	const handleAvatarUpload = async (file: File) => {
+		if (avatarBusy || !data?.id) {
+			return;
+		}
+		setAvatarBusy(true);
+		setErrorMsg(null);
+		try {
+			await uploadUserAvatar(data.id, file);
+			refreshAvatar(data.id);
+			showObjectSuccess("user", "saved");
+		} catch (err) {
+			if (err instanceof Error) {
+				setErrorMsg(err.message);
+			}
+		} finally {
+			setAvatarBusy(false);
+		}
+	};
+
+	const handleAvatarReset = async () => {
+		if (avatarBusy || !data?.id) {
+			return;
+		}
+		setAvatarBusy(true);
+		setErrorMsg(null);
+		try {
+			await deleteUserAvatar(data.id);
+			refreshAvatar(data.id);
+			showObjectSuccess("user", "saved");
+		} catch (err) {
+			if (err instanceof Error) {
+				setErrorMsg(err.message);
+			}
+		} finally {
+			setAvatarBusy(false);
+		}
+	};
 
 	const onSubmit = async (values: any, { setSubmitting }: any) => {
 		if (isSubmitting) return;
@@ -98,6 +148,41 @@ const UserModal = EasyModal.create(({ id, visible, remove }: Props) => {
 								<Alert variant="danger" show={!!errorMsg} onClose={() => setErrorMsg(null)} dismissible>
 									{errorMsg}
 								</Alert>
+								{data?.id ? (
+									<div className="mb-3 d-flex align-items-center gap-3">
+										<UserAvatar user={data} className="avatar-lg" />
+										{data.id === currentUser?.id ? (
+											<>
+												<label className="btn btn-sm mb-0">
+													<IconUpload size={16} className="me-1" />
+													<T id="user.avatar.upload" />
+													<input
+														type="file"
+														accept="image/png,image/jpeg,image/webp"
+														className="d-none"
+														disabled={avatarBusy}
+														onChange={(e) => {
+															const file = e.target.files?.[0];
+															e.target.value = "";
+															if (file) {
+																void handleAvatarUpload(file);
+															}
+														}}
+													/>
+												</label>
+												{data.avatar === "upload" ? (
+													<Button size="sm" variant="ghost" onClick={handleAvatarReset} disabled={avatarBusy}>
+														<T id="user.avatar.remove" />
+													</Button>
+												) : null}
+											</>
+										) : data.avatar === "upload" && currentUser?.roles?.includes("admin") ? (
+											<Button size="sm" variant="ghost" onClick={handleAvatarReset} disabled={avatarBusy}>
+												<T id="user.avatar.reset" />
+											</Button>
+										) : null}
+									</div>
+								) : null}
 								<div className="row">
 									<div className="col-lg-6">
 										<div className="mb-3">

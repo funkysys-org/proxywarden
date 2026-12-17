@@ -941,6 +941,15 @@
 	"user": {
 		"defaultMessage": "Utente"
 	},
+	"user.avatar.remove": {
+		"defaultMessage": "Rimuovi avatar"
+	},
+	"user.avatar.reset": {
+		"defaultMessage": "Reimposta avatar"
+	},
+	"user.avatar.upload": {
+		"defaultMessage": "Carica avatar"
+	},
 	"user.change-password": {
 		"defaultMessage": "Cambia Password"
 	},

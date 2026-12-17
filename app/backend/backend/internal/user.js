@@ -1,5 +1,6 @@
-import gravatar from "gravatar";
+import fs from "node:fs/promises";
 import _ from "lodash";
+import sharp from "sharp";
 import errs from "../lib/error.js";
 import utils from "../lib/utils.js";
 import authModel from "../models/auth.js";
@@ -13,7 +14,8 @@ const omissions = () => {
 	return ["is_deleted", "permissions.id", "permissions.user_id", "permissions.created_on", "permissions.modified_on"];
 };
 
-const DEFAULT_AVATAR = gravatar.url("admin@example.com", { default: "mm" });
+const AVATAR_DIR = "/data/avatars";
+const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
 
 const internalUser = {
 	/**
@@ -36,7 +38,6 @@ const internalUser = {
 		}
 
 		await access.can("users:create", data);
-		data.avatar = gravatar.url(data.email, { default: "mm" });
 
 		let user = await userModel.query().insertAndFetch(data).then(utils.omitRow(omissions()));
 		if (auth) {
@@ -126,7 +127,7 @@ const internalUser = {
 					);
 				}
 
-				data.avatar = gravatar.url(data.email || user.email, { default: "mm" });
+				delete data.avatar; // the avatar changes only through the avatar endpoints
 				return userModel.query().patchAndFetchById(user.id, data).then(utils.omitRow(omissions()));
 			})
 			.then(() => {
@@ -185,10 +186,6 @@ const internalUser = {
 				// Custom omissions
 				if (typeof thisData.omit !== "undefined" && thisData.omit !== null) {
 					return _.omit(row, thisData.omit);
-				}
-
-				if (row.avatar === "") {
-					row.avatar = DEFAULT_AVATAR;
 				}
 
 				return row;
@@ -527,6 +524,114 @@ const internalUser = {
 	 * @param {Object}   data
 	 * @param {Integer}  data.id
 	 */
+	/**
+	 * Self-service avatar upload: only the token owner can set their own.
+	 * The image is re-encoded (libvips sniffs the real format, the resize
+	 * defuses decompression bombs) to a 256x256 PNG — nothing uploaded ever
+	 * reaches disk as-is.
+	 *
+	 * @param  {Access}  access
+	 * @param  {Object}  data
+	 * @param  {Integer} data.id
+	 * @param  {Object}  data.file  express-fileupload file
+	 * @return {Promise}
+	 */
+	uploadAvatar: async (access, data) => {
+		if (Number(access.token.getUserId(0)) !== Number(data.id)) {
+			throw new errs.PermissionError("You can only change your own avatar.");
+		}
+		await access.can("users:update", data.id);
+		const user = await internalUser.get(access, { id: data.id });
+
+		const file = data.file;
+		if (!file || !Buffer.isBuffer(file.data) || file.data.length === 0) {
+			throw new errs.ValidationError("No image was uploaded");
+		}
+		if (file.data.length > AVATAR_MAX_BYTES) {
+			throw new errs.ValidationError("The image is too large (2 MB max)");
+		}
+
+		let png;
+		try {
+			png = await sharp(file.data, { limitInputPixels: 4096 * 4096 })
+				.rotate()
+				.resize(256, 256, { fit: "cover" })
+				.png({ compressionLevel: 9 })
+				.toBuffer();
+		} catch (_err) {
+			throw new errs.ValidationError("That file is not a supported image (PNG, JPEG or WebP)");
+		}
+
+		await fs.mkdir(AVATAR_DIR, { recursive: true });
+		await fs.writeFile(`${AVATAR_DIR}/${user.id}.png`, png);
+		await userModel.query().patchAndFetchById(user.id, { avatar: "upload" });
+
+		await internalAuditLog.add(access, {
+			action: "updated",
+			object_type: "user",
+			object_id: user.id,
+			meta: { name: user.name, avatar: "uploaded" },
+		});
+
+		return await internalUser.get(access, { id: user.id });
+	},
+
+	/**
+	 * Reset an avatar back to the initials default: the owner, or an admin
+	 * (admins can only reset, never set someone else's).
+	 *
+	 * @param  {Access}  access
+	 * @param  {Object}  data
+	 * @param  {Integer} data.id
+	 * @return {Promise}
+	 */
+	deleteAvatar: async (access, data) => {
+		const isAdmin = access.token.hasScope("admin");
+		if (!isAdmin && Number(access.token.getUserId(0)) !== Number(data.id)) {
+			throw new errs.PermissionError("You can only reset your own avatar.");
+		}
+		await access.can("users:update", data.id);
+		const user = await internalUser.get(access, { id: data.id });
+
+		await fs.rm(`${AVATAR_DIR}/${user.id}.png`, { force: true });
+		await userModel.query().patchAndFetchById(user.id, { avatar: "" });
+
+		await internalAuditLog.add(access, {
+			action: "updated",
+			object_type: "user",
+			object_id: user.id,
+			meta: { name: user.name, avatar: "reset" },
+		});
+
+		return await internalUser.get(access, { id: user.id });
+	},
+
+	/**
+	 * Read the uploaded avatar bytes for display. Any authenticated user may
+	 * see a user avatar (it shows in owner columns everywhere); null when the
+	 * user is on the initials default or the file is gone.
+	 *
+	 * @param  {Access}  access
+	 * @param  {Object}  data
+	 * @param  {Integer} data.id
+	 * @return {Promise}
+	 */
+	getAvatar: async (access, data) => {
+		if (!access.token.getUserId(0)) {
+			throw new errs.PermissionError("Login required");
+		}
+		const row = await userModel
+			.query()
+			.select("id", "avatar")
+			.where("id", data.id)
+			.andWhere("is_deleted", 0)
+			.first();
+		if (row?.avatar !== "upload") {
+			return null;
+		}
+		return await fs.readFile(`${AVATAR_DIR}/${row.id}.png`).catch(() => null);
+	},
+
 	loginAs: (access, data) => {
 		return access
 			.can("users:loginas", data.id)

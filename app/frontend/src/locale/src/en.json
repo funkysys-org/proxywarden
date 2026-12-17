@@ -953,6 +953,15 @@
 	"user": {
 		"defaultMessage": "User"
 	},
+	"user.avatar.remove": {
+		"defaultMessage": "Remove avatar"
+	},
+	"user.avatar.reset": {
+		"defaultMessage": "Reset avatar"
+	},
+	"user.avatar.upload": {
+		"defaultMessage": "Upload avatar"
+	},
 	"user.change-password": {
 		"defaultMessage": "Change Password"
 	},

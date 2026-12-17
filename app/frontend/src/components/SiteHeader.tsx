@@ -1,5 +1,5 @@
 import { IconLock, IconLogout, IconShieldLock, IconUser } from "@tabler/icons-react";
-import { LocalePicker, NavLink } from "src/components";
+import { LocalePicker, NavLink, UserAvatar } from "src/components";
 import { useAuthState } from "src/context";
 import { useUser } from "src/hooks";
 import { T } from "src/locale";
@@ -53,12 +53,7 @@ export function SiteHeader() {
 								data-bs-toggle="dropdown"
 								aria-label="Open user menu"
 							>
-								<span
-									className="avatar avatar-sm"
-									style={{
-										backgroundImage: `url(${currentUser?.avatar || "/images/default-avatar.jpg"})`,
-									}}
-								/>
+								<UserAvatar user={currentUser} className="avatar-sm" />
 								<div className="d-none d-xl-block ps-2">
 									<div>{currentUser?.nickname}</div>
 									<div className="mt-1 small text-secondary">

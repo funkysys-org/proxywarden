@@ -13,7 +13,7 @@ import type { User } from "src/api/backend";
 import {
 	EmailFormatter,
 	EmptyData,
-	GravatarFormatter,
+	UserFormatter,
 	RolesFormatter,
 	TrueFalseFormatter,
 	ValueWithDateFormatter,
@@ -55,7 +55,7 @@ export default function Table({
 				id: "avatar",
 				cell: (info: any) => {
 					const value = info.getValue();
-					return <GravatarFormatter url={value.avatar} name={value.name} />;
+					return <UserFormatter owner={value} />;
 				},
 				meta: {
 					className: "w-1",

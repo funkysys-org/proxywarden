@@ -421,4 +421,79 @@ router
 		}
 	});
 
+
+/**
+ * /api/users/123/avatar
+ */
+router
+	.route("/:user_id/avatar")
+	.options((_, res) => {
+		res.sendStatus(204);
+	})
+	.all(jwtdecode())
+	.all(userIdFromMe)
+
+	/**
+	 * GET /api/users/123/avatar
+	 *
+	 * The uploaded avatar image (256x256 PNG), 404 when the user is on the
+	 * initials default.
+	 */
+	.get(async (req, res, next) => {
+		try {
+			const file = await internalUser.getAvatar(res.locals.access, { id: req.params.user_id });
+			if (!file) {
+				res.sendStatus(404);
+				return;
+			}
+			res.set("Content-Type", "image/png");
+			res.set("Cache-Control", "private, no-cache");
+			res.status(200).send(file);
+		} catch (err) {
+			debug(logger, `${req.method.toUpperCase()} ${req.path}: ${err}`);
+			next(err);
+		}
+	})
+
+	/**
+	 * POST /api/users/123/avatar
+	 *
+	 * Upload a custom avatar (self only; PNG, JPEG or WebP, 2 MB max).
+	 */
+	.post(async (req, res, next) => {
+		try {
+			const files = req.files || {};
+			const file = files.avatar || files.file || Object.values(files)[0];
+			if (!file) {
+				res.status(400).send({ error: { message: "No files were uploaded" } });
+				return;
+			}
+			const result = await internalUser.uploadAvatar(res.locals.access, {
+				id: req.params.user_id,
+				file,
+			});
+			res.status(200).send(result);
+		} catch (err) {
+			debug(logger, `${req.method.toUpperCase()} ${req.path}: ${err}`);
+			next(err);
+		}
+	})
+
+	/**
+	 * DELETE /api/users/123/avatar
+	 *
+	 * Reset the avatar to the initials default (owner, or admin reset).
+	 */
+	.delete(async (req, res, next) => {
+		try {
+			const result = await internalUser.deleteAvatar(res.locals.access, {
+				id: req.params.user_id,
+			});
+			res.status(200).send(result);
+		} catch (err) {
+			debug(logger, `${req.method.toUpperCase()} ${req.path}: ${err}`);
+			next(err);
+		}
+	});
+
 export default router;

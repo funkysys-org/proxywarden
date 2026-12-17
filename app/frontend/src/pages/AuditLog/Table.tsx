@@ -1,7 +1,7 @@
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 import { useMemo } from "react";
 import type { AuditLog } from "src/api/backend";
-import { EventFormatter, GravatarFormatter } from "src/components";
+import { EventFormatter, UserFormatter } from "src/components";
 import { type Features, features } from "src/components/Table/features";
 import { TableLayout } from "src/components/Table/TableLayout";
 import { intl, T } from "src/locale";
@@ -20,7 +20,7 @@ export default function Table({ data, isFetching, onSelectItem }: Props) {
 				enableSorting: false,
 				cell: (info: any) => {
 					const value = info.getValue();
-					return <GravatarFormatter url={value ? value.avatar : ""} name={value ? value.name : ""} />;
+					return <UserFormatter owner={value} />;
 				},
 				meta: {
 					className: "w-1",

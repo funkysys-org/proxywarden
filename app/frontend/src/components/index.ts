@@ -15,3 +15,4 @@ export * from "./SiteHeader";
 export * from "./SiteMenu";
 export * from "./Table";
 export * from "./Unhealthy";
+export * from "./UserAvatar";

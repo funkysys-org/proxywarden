@@ -7,7 +7,7 @@ import {
 	DateFormatter,
 	DomainsFormatter,
 	EmptyData,
-	GravatarFormatter,
+	UserFormatter,
 	HasPermission,
 } from "src/components";
 import { type Features, features } from "src/components/Table/features";
@@ -33,7 +33,7 @@ export default function Table({ data, isFetching, onDelete, onRenew, onUpdate, o
 				id: "owner",
 				cell: (info: any) => {
 					const value = info.getValue();
-					return <GravatarFormatter url={value ? value.avatar : ""} name={value ? value.name : ""} />;
+					return <UserFormatter owner={value} />;
 				},
 				meta: {
 					className: "w-1",

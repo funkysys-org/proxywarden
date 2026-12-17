@@ -5,7 +5,7 @@ import type { Stream } from "src/api/backend";
 import {
 	CertificateFormatter,
 	EmptyData,
-	GravatarFormatter,
+	UserFormatter,
 	HasPermission,
 	TrueFalseFormatter,
 	ValueWithDateFormatter,
@@ -33,7 +33,7 @@ export default function Table({ data, isFetching, isFiltered, onEdit, onDelete, 
 				enableSorting: false,
 				cell: (info: any) => {
 					const value = info.getValue();
-					return <GravatarFormatter url={value ? value.avatar : ""} name={value ? value.name : ""} />;
+					return <UserFormatter owner={value} />;
 				},
 				meta: {
 					className: "w-1",

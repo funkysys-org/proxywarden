@@ -67,6 +67,12 @@
 	font-family: var(--tblr-font-monospace);
 }
 
+/* initials fallback avatars (UserAvatar): Tabler centres the text already */
+.avatar {
+	font-weight: 600;
+	user-select: none;
+}
+
 /* Console Teal polish utilities (pixel spec NOTES.md) */
 .pw-mono {
 	font-family: var(--tblr-font-monospace);

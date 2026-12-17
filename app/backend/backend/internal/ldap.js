@@ -1,4 +1,3 @@
-import gravatar from "gravatar";
 import { Client } from "ldapts";
 import errs from "../lib/error.js";
 import authModel from "../models/auth.js";
@@ -153,7 +152,7 @@ const internalLdap = {
 		const user = await userModel.query().insertAndFetch({
 			email: cleanEmail,
 			name: ldapUser.name || cleanEmail,
-			avatar: gravatar.url(cleanEmail, { default: "mm" }),
+			avatar: "",
 			roles: ["user"],
 			is_disabled: 0,
 		});

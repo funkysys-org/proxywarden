@@ -92,6 +92,21 @@ export async function download({ url, params }: GetArgs, filename = "download.fi
 	window.URL.revokeObjectURL(url);
 }
 
+export async function getBlob({ url, params }: GetArgs) {
+	const response = await baseGet({ url, params });
+	if (!response.ok) {
+		let message = "Request failed";
+		try {
+			const payload = await response.json();
+			message = payload?.error?.messageI18n ?? payload?.error?.message ?? message;
+		} catch {
+			// not JSON — keep the generic message
+		}
+		throw new Error(message);
+	}
+	return response.blob();
+}
+
 interface PostArgs {
 	url: string;
 	params?: queryString.StringifiableRecord;
