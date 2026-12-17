@@ -74,6 +74,13 @@
 	flex: 1 0 auto;
 }
 
+/* With the table card stretched to the column, the inner .card-table must
+   grow with it too — a 1-2 row table otherwise leaves the card-table short
+   inside a tall card (dropdowns and empty space before the card edge). */
+.card > .card-table {
+	flex: 1 0 auto;
+}
+
 /* initials fallback avatars (UserAvatar): Tabler centres the text already */
 .avatar {
 	font-weight: 600;
