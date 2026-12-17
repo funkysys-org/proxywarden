@@ -67,13 +67,17 @@ WATCHDOG   nginx-1.31.10-watch (cron): nginx.org/download monitored
 | Pin | Value | Governed files |
 |---|---|---|
 | `NGINX_VERSION` | `1.31.10` | base bake `--var`; the banner asserted by the overlay args stage + the parity gate |
-| `NPM_VERSION` | `2.17.0` | `app/Dockerfile` ARG; the version identity (the origin sha: ABSORPTION.md) |
+| `PROXYWARDEN_VERSION` | `2.18.0` | our product version: composes the image tags (BOM + alias); == `app/Dockerfile` ARG == backend/frontend `package.json` (pins-sync asserts all) |
+| `NPM_LINEAGE` | `2.17.0` | drift-check pointer at the absorbed upstream tag — informational only, never a version |
 | WAF modules | modsec 3.0.17, connector 1.0.4, CRS v4.30.0, vts v0.2.7, purge 3.0.4, brotli v1.2.1 (+module sha) | `overlay/Dockerfile` ARGs |
 
-Invariants enforced by the `pins-sync` job: the frontend version must
-equal the backend version (a frontend never ships against a different
-backend), every pin must equal its governed file, and every vendored
-PROVENANCE sha must equal the workflow pin.
+Invariants enforced by the `pins-sync` job: `PROXYWARDEN_VERSION` must
+equal the `app/Dockerfile` ARG and both `package.json` versions (a
+frontend never ships against a different backend), every pin must equal
+its governed file, and every vendored PROVENANCE sha must equal the
+workflow pin. Published tags: the BOM tag (every pin in the name — the
+production pin) plus the short alias `PROXYWARDEN_VERSION` (a moving
+convenience tag).
 
 ## Build & test
 
@@ -82,7 +86,6 @@ The local product build (for poking at it):
 
 ```bash
 docker build -f build/Dockerfile \
-  --build-arg NPM_FRONTEND_REF=v2.17.0 \
   --build-arg OVERLAY_IMAGE=<a local WAF image> \
   -t proxywarden:local .
 ```

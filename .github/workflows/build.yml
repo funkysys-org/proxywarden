@@ -28,8 +28,13 @@ env:
   NGINX_VERSION: '1.31.10'
   NODE_MAJOR: '26'
   # app layer (D1: app/backend + app/frontend are OUR source — the origin
-  # pins live in ABSORPTION.md; NPM_VERSION stays as the version identity)
-  NPM_VERSION: '2.17.0'
+  # pins live in ABSORPTION.md)
+  # our product version: composes the image tags (BOM + alias); == the
+  # app/Dockerfile ARG == both package.json versions (pins-sync asserts all)
+  PROXYWARDEN_VERSION: '2.18.0'
+  # the absorbed upstream tag the tree descends from — drift-check pointer
+  # only, never a version identity
+  NPM_LINEAGE: '2.17.0'
   # WAF layer (Phase A2b, merged with the product in Phase C)
   MODSEC_VERSION: '3.0.17'
   MODSEC_NGINX_VERSION: '1.0.4'
@@ -57,11 +62,15 @@ jobs:
         run: |
           set -eu
           # Phase C: ONE repo, ONE pinsync — base + app + frontend + WAF.
-          df=$(sed -n 's/^ARG NPM_VERSION=//p' app/Dockerfile)
-          [ "$NPM_VERSION" = "$df" ] || { echo "::error::PIN MISMATCH NPM_VERSION: workflow='${NPM_VERSION}' app/Dockerfile='${df}'"; exit 1; }
+          df=$(sed -n 's/^ARG PROXYWARDEN_VERSION=//p' app/Dockerfile)
+          [ "$PROXYWARDEN_VERSION" = "$df" ] || { echo "::error::PIN MISMATCH PROXYWARDEN_VERSION: workflow='${PROXYWARDEN_VERSION}' app/Dockerfile='${df}'"; exit 1; }
+          be_v=$(node -p "require('./app/backend/backend/package.json').version")
+          fe_v=$(node -p "require('./app/frontend/package.json').version")
+          [ "$PROXYWARDEN_VERSION" = "$be_v" ] || { echo "::error::PIN MISMATCH PROXYWARDEN_VERSION: workflow='${PROXYWARDEN_VERSION}' backend package.json='${be_v}'"; exit 1; }
+          [ "$be_v" = "$fe_v" ] || { echo "::error::PIN MISMATCH package.json: backend='${be_v}' frontend='${fe_v}'"; exit 1; }
           # (D1: the NPM_FRONTEND_REF/PROVENANCE pin checks retired with the
           # vendor trees — app/ is our source; the origin of record is
-          # ABSORPTION.md. NPM_VERSION still gates the app/Dockerfile ARG.)
+          # ABSORPTION.md.)
           # NGINX_VERSION is WORKFLOW-AUTHORITATIVE: the bake receives it
           # via --var; the overlay's args stage asserts the built binary's
           # banner against it, and the parity gate re-checks the line.
@@ -98,9 +107,7 @@ jobs:
           set -eu
           # The tag names every later step reads (the pins compose them —
           # no pinned tag STRINGS to drift, unlike the two-repo era).
-          WAF_TAG="${NPM_VERSION}-nginx${NGINX_VERSION}-modsec${MODSEC_VERSION}-crs${CRS_VERSION#v}-vts${VTS_VERSION#v}-purge${CACHE_PURGE_VERSION}-brotli${BROTLI_VERSION#v}"
-          PRODUCT_TAG="${WAF_TAG}-fe${NPM_VERSION}"
-          echo "WAF_TAG=${WAF_TAG}" >> "$GITHUB_ENV"
+          PRODUCT_TAG="${PROXYWARDEN_VERSION}-nginx${NGINX_VERSION}-modsec${MODSEC_VERSION}-crs${CRS_VERSION#v}-vts${VTS_VERSION#v}-purge${CACHE_PURGE_VERSION}-brotli${BROTLI_VERSION#v}"
           echo "PRODUCT_TAG=${PRODUCT_TAG}" >> "$GITHUB_ENV"
           # Base debrand: labels only, build-time, ROOT-RELATIVE paths
           # (git apply from a subdirectory silently ignores paths outside
@@ -150,7 +157,7 @@ jobs:
           # it swallows the rest of the command, context included.)
           docker build \
             --build-arg BASE_IMAGE="${IMAGE}:certbot-node" \
-            --build-arg NPM_VERSION="${NPM_VERSION}" \
+            --build-arg PROXYWARDEN_VERSION="${PROXYWARDEN_VERSION}" \
             --build-arg BUILD_COMMIT="${GITHUB_SHA}" \
             --build-arg BUILD_DATE="$(date '+%Y-%m-%d %T %Z')" \
             -t "${IMAGE}:app-build" \
@@ -211,7 +218,7 @@ jobs:
           # never pulled: the two-repo same-tag race is structurally gone.
           docker build -f build/Dockerfile \
             --build-arg OVERLAY_IMAGE="${IMAGE}:waf-build" \
-            -t "${IMAGE}:${PRODUCT_TAG}" -t "${IMAGE}:latest" .
+            -t "${IMAGE}:${PRODUCT_TAG}" -t "${IMAGE}:${PROXYWARDEN_VERSION}" -t "${IMAGE}:latest" .
 
       - name: Compose UI smoke (layering gate)
         run: |
@@ -227,6 +234,7 @@ jobs:
         run: |
           set -eu
           docker push "${IMAGE}:${PRODUCT_TAG}"
+          docker push "${IMAGE}:${PROXYWARDEN_VERSION}"
           docker push "${IMAGE}:latest"
 
   drift-check:
@@ -244,7 +252,7 @@ jobs:
           npm_latest=$(git ls-remote --tags --refs https://github.com/NginxProxyManager/nginx-proxy-manager 'refs/tags/v2*' \
             | sed 's|.*refs/tags/v||' | sort -V | tail -1)
           echo "nginx.org latest: ${ngx_latest} | our pin: ${NGINX_VERSION}"
-          echo "NPM source latest: ${npm_latest} | our pin: ${NPM_VERSION} (deliberately diverged: 22 backend + 21 frontend patches)"
+          echo "NPM source latest: ${npm_latest} | our lineage: ${NPM_LINEAGE} (deliberately diverged: 22 backend + 21 frontend patches)"
           # nginx.org: FATAL — it is OUR engine; a newer release means a
           # security/bugfix bump we want the same day.
           if [ "$ngx_latest" != "${NGINX_VERSION}" ]; then
@@ -256,7 +264,7 @@ jobs:
           # it is a pointer: review THEIR release notes for cherry-pickable
           # fixes (security especially). Re-vendoring = a major wave, decided
           # by a human, never forced by a scheduled job.
-          if [ "$npm_latest" != "$NPM_VERSION" ]; then
-            echo "::warning::NPM upstream moved (${npm_latest} > our vendored ${NPM_VERSION}) — informational only: review their release notes for cherry-pickable security fixes. Divergence is the product; re-vendoring is a major human decision."
+          if [ "$npm_latest" != "$NPM_LINEAGE" ]; then
+            echo "::warning::NPM upstream moved (${npm_latest} > our lineage ${NPM_LINEAGE}) — informational only: review their release notes for cherry-pickable security fixes. Divergence is the product; re-vendoring is a major human decision."
           fi
           echo "drift check done — nginx fatal, NPM informative"

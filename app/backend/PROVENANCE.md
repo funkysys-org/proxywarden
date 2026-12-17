@@ -18,9 +18,12 @@
   in `overlay/patches/` (frontend deltas stay in proxywarden).
 - Upstream sync is a HUMAN ritual, cued by the drift-check: clone the new
   tag, diff it against this tree, replace the tree in one reviewable commit,
-  bump `NPM_VERSION` + `NPM_COMMIT` (workflow env + this table), re-validate
-  the patch set from this dir, rebuild.
+  update `NPM_LINEAGE` (workflow env) + the table above, re-validate the
+  patch set from this dir, rebuild.
 
 ## CI invariant
 
-`pins-sync` asserts `NPM_COMMIT` (workflow env) == the `Commit` row above.
+`pins-sync` asserts `PROXYWARDEN_VERSION` across the workflow env, the
+`app/Dockerfile` ARG and both `package.json` versions. This PROVENANCE
+table is the documentary origin of record — the absorbed tag lives on as
+`NPM_LINEAGE`, a drift-check pointer only.

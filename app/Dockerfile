@@ -14,11 +14,11 @@
 # commit — the patch files live in git history from here on.
 
 # Global ARGs — ONLY these are visible to FROM lines.
-ARG NPM_VERSION=2.17.0
+ARG PROXYWARDEN_VERSION=2.18.0
 ARG BASE_IMAGE=ghcr.io/funkysys-org/nginx-full:certbot-node
 
 FROM ${BASE_IMAGE}
-ARG NPM_VERSION
+ARG PROXYWARDEN_VERSION
 ARG TARGETPLATFORM
 ARG BUILD_COMMIT
 ARG BUILD_DATE
@@ -30,9 +30,9 @@ ENV SUPPRESS_NO_CONFIG_WARNING=1 \
     S6_KILL_FINISH_MAXTIME=10000 \
     S6_VERBOSITY=1 \
     NODE_ENV=production \
-    NPM_BUILD_VERSION="${NPM_VERSION}" \
-    NPM_BUILD_COMMIT="${BUILD_COMMIT}" \
-    NPM_BUILD_DATE="${BUILD_DATE}" \
+    PROXYWARDEN_BUILD_VERSION="${PROXYWARDEN_VERSION}" \
+    PROXYWARDEN_BUILD_COMMIT="${BUILD_COMMIT}" \
+    PROXYWARDEN_BUILD_DATE="${BUILD_DATE}" \
     NODE_OPTIONS="--openssl-legacy-provider"
 
 RUN echo "fs.file-max = 65535" > /etc/sysctl.conf \

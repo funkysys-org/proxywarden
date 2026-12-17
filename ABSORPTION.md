@@ -28,9 +28,10 @@ the full divergence era.
   cherry-picks, evaluated deliberately. The nginx engine is and always
   was OURS (nginx.org built from source) — their bundled-nginx CVEs
   were never our concern.
-- **Pins**: `NPM_VERSION` survives as the version identity (it composes
-  the image tag). The origin sha above is the provenance of record;
-  there is no re-vendor ritual anymore.
+- **Pins**: the absorbed tag survives only as `NPM_LINEAGE` (a drift-check
+  pointer). The version identity is `PROXYWARDEN_VERSION` — our own
+  semver, which composes the image tags. The origin sha above is the
+  provenance of record; there is no re-vendor ritual anymore.
 
 ## The health of the source is a CI concern now
 
