@@ -14,7 +14,7 @@
 	height: 112px;
 	max-height: none;
 	transform-origin: 50% 100%;
-	animation: pw-splash-bounce 1.8s infinite;
+	animation: pw-splash-bounce 1.6s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,22 +24,54 @@
 }
 
 @keyframes pw-splash-bounce {
-	0%, 20%, 53%, 100% {
-		transform: translate3d(0, 0, 0);
-		animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+	/* launch → apex 1: projectile ease-out (fast takeoff, slow top) */
+	0% {
+		transform: translate3d(0, 0, 0) scale(1, 1);
+		animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 	}
-	40%, 43% {
-		transform: translate3d(0, -56px, 0) scaleY(1.08);
-		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	/* apex 1 → falling: stays stretched all the way down */
+	28% {
+		transform: translate3d(0, -64px, 0) scale(0.971, 1.03);
+		animation-timing-function: cubic-bezier(0.55, 0.09, 0.68, 0.53);
 	}
-	70% {
-		transform: translate3d(0, -28px, 0) scaleY(1.04);
-		animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+	/* just before impact — snap of squash in the last 2% */
+	50% {
+		transform: translate3d(0, -4px, 0) scale(0.955, 1.047);
+		animation-timing-function: linear;
 	}
-	80% {
-		transform: translate3d(0, 0, 0) scaleY(0.96);
+	/* land 1: squash (volume preserved ~1.0) */
+	52% {
+		transform: translate3d(0, 0, 0) scale(1.09, 0.92);
+		animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 	}
-	90% {
-		transform: translate3d(0, -6px, 0) scaleY(1.02);
+	/* hop 2 apex → fall */
+	66% {
+		transform: translate3d(0, -30px, 0) scale(0.971, 1.03);
+		animation-timing-function: cubic-bezier(0.55, 0.09, 0.68, 0.53);
+	}
+	76% {
+		transform: translate3d(0, -3px, 0) scale(0.96, 1.042);
+		animation-timing-function: linear;
+	}
+	/* land 2 */
+	78% {
+		transform: translate3d(0, 0, 0) scale(1.04, 0.961);
+		animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	}
+	/* hop 3 apex → fall */
+	86% {
+		transform: translate3d(0, -10px, 0) scale(0.988, 1.012);
+		animation-timing-function: cubic-bezier(0.55, 0.09, 0.68, 0.53);
+	}
+	91% {
+		transform: translate3d(0, -1px, 0) scale(0.985, 1.015);
+		animation-timing-function: linear;
+	}
+	/* land 3 — tiny, then settle */
+	92% {
+		transform: translate3d(0, 0, 0) scale(1.015, 0.985);
+	}
+	100% {
+		transform: translate3d(0, 0, 0) scale(1, 1);
 	}
 }
