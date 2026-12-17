@@ -64,6 +64,11 @@
 										},
 										"count": {
 											"type": "integer"
+										},
+										"message": {
+											"type": "string",
+											"description": "the rule's msg text from the audit log ('' when the log carried none)",
+											"example": "SQL Injection Attack Detected via libinjection"
 										}
 									}
 								}

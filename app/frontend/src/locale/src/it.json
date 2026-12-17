@@ -1100,6 +1100,9 @@
 	"metrics.waf-hits": {
 		"defaultMessage": "Hit"
 	},
+	"metrics.waf-message": {
+		"defaultMessage": "Messaggio"
+	},
 	"host.country-deny": {
 		"defaultMessage": "Paesi negati"
 	},

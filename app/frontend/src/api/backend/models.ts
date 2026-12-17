@@ -207,7 +207,7 @@ export interface WafReport {
 	flagged: number;
 	blocked: number;
 	perHost: Record<string, { flagged: number; blocked: number }>;
-	perRule: { id: number; count: number }[];
+	perRule: { id: number; count: number; message?: string }[];
 	perSource: Record<string, number>;
 	lastEvent: string | null;
 }

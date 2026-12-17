@@ -249,6 +249,7 @@ const internalWaf = {
 		let blockedTotal = 0;
 		const perHost = {};
 		const perRule = {};
+		const ruleMessages = {}; // rule id -> its human msg text (first seen)
 		const perSource = {};
 		let lastEvent = null;
 
@@ -289,22 +290,28 @@ const internalWaf = {
 				...(ev.audit_data?.error_messages || []),
 			];
 			const ruleIds = [];
+			const noteRule = (id, text) => {
+				if (!ruleIds.includes(id)) ruleIds.push(id);
+				const msg = text && !ruleMessages[id] ? text : "";
+				if (msg) ruleMessages[id] = msg;
+			};
 			for (const m of messages) {
 				if (m && typeof m === "object") {
+					// v3 JSON: m.message IS the rule's msg text ("SQL Injection ..."),
+					// details.ruleId the id — confirmed on the live audit log.
 					const rid = m?.details?.ruleId || m?.details?.id;
-					if (rid) {
-						const id = String(rid);
-						if (!ruleIds.includes(id)) ruleIds.push(id);
-					}
-					// belt: the human-readable text may still carry [id "N"]
-					for (const match of String(m.message || "").matchAll(/\[id "(\d+)"\]/g)) {
-						const id = match[1];
-						if (!ruleIds.includes(id)) ruleIds.push(id);
+					const text = typeof m.message === "string" ? m.message.trim() : "";
+					if (rid) noteRule(String(rid), text);
+					// belt for legacy shapes: the text itself carries [id "N"] / [msg ".."]
+					for (const match of text.matchAll(/\[id "(\d+)"\]/g)) {
+						const leg = text.match(/\[msg "([^"]+)"\]/);
+						noteRule(match[1], leg ? leg[1] : text);
 					}
 				} else {
-					for (const match of String(m).matchAll(/\[id "(\d+)"\]/g)) {
-						const id = match[1];
-						if (!ruleIds.includes(id)) ruleIds.push(id);
+					const text = String(m);
+					for (const match of text.matchAll(/\[id "(\d+)"\]/g)) {
+						const leg = text.match(/\[msg "([^"]+)"\]/);
+						noteRule(match[1], leg ? leg[1] : text);
 					}
 				}
 			}
@@ -331,7 +338,7 @@ const internalWaf = {
 		const topRules = Object.entries(perRule)
 			.sort((a, b) => b[1] - a[1])
 			.slice(0, 10)
-			.map(([id, count]) => ({ id: Number(id), count }));
+			.map(([id, count]) => ({ id: Number(id), count, message: ruleMessages[id] || "" }));
 
 		return {
 			flagged: total,

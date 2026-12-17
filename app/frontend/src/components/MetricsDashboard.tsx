@@ -302,6 +302,9 @@ export const MetricsDashboard = () => {
 								<th>
 									<T id="metrics.waf-rule" />
 								</th>
+								<th>
+									<T id="metrics.waf-message" />
+								</th>
 								<th className="text-end">
 									<T id="metrics.waf-hits" />
 								</th>
@@ -313,12 +316,13 @@ export const MetricsDashboard = () => {
 									<td>
 										<code className="font-monospace">{r.id}</code>
 									</td>
+									<td className="text-secondary">{r.message}</td>
 									<td className="text-end">{r.count.toLocaleString()}</td>
 								</tr>
 							))}
 							{!(waf?.perRule ?? []).length && (
 								<tr>
-									<td colSpan={2} className="text-muted">
+									<td colSpan={3} className="text-muted">
 										<T id="metrics.no-data" />
 									</td>
 								</tr>
