@@ -22,6 +22,13 @@ on:
   schedule:
     - cron: '23 4 * * 1'   # weekly drift check
 
+# Serialize runs on the same ref: stacked pushes QUEUE instead of
+# building in parallel and racing the same image tags at push time
+# (bb62a7c died there — concurrent runs pushed identical tags).
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 env:
   # base (Phase B: plain nginx.org — the sha256 case block in
   # base/scripts/build-nginx.sh IS the base provenance)
