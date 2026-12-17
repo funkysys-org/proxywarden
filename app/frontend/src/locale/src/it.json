@@ -764,6 +764,30 @@
 	"recidive.check.now": {
 		"defaultMessage": "Verifica ora"
 	},
+	"recidive.detector.title": {
+		"defaultMessage": "Detector"
+	},
+	"recidive.detector.hint": {
+		"defaultMessage": "Punteggia gli eventi ModSecurity per IP sorgente (flaggato = 1pt, bloccato = 3pt) e nega chi supera la soglia. Disarmato di default."
+	},
+	"recidive.detector.enabled": {
+		"defaultMessage": "Attiva il detector"
+	},
+	"recidive.detector.window": {
+		"defaultMessage": "Finestra (minuti)"
+	},
+	"recidive.detector.threshold": {
+		"defaultMessage": "Soglia (punti)"
+	},
+	"recidive.detector.ttl1": {
+		"defaultMessage": "TTL 1° strike (h)"
+	},
+	"recidive.detector.ttl2": {
+		"defaultMessage": "TTL 2° strike (h)"
+	},
+	"recidive.detector.ttl3": {
+		"defaultMessage": "TTL 3°+ strike (h)"
+	},
 	"recidive.col.ip": {
 		"defaultMessage": "Indirizzo IP"
 	},

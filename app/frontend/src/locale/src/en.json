@@ -776,6 +776,30 @@
 	"recidive.check.now": {
 		"defaultMessage": "Run check now"
 	},
+	"recidive.detector.title": {
+		"defaultMessage": "Detector"
+	},
+	"recidive.detector.hint": {
+		"defaultMessage": "Scores ModSecurity events per source IP (flagged = 1pt, blocked = 3pt) and denies over-threshold sources. Disarmed by default."
+	},
+	"recidive.detector.enabled": {
+		"defaultMessage": "Enable the detector"
+	},
+	"recidive.detector.window": {
+		"defaultMessage": "Window (minutes)"
+	},
+	"recidive.detector.threshold": {
+		"defaultMessage": "Threshold (points)"
+	},
+	"recidive.detector.ttl1": {
+		"defaultMessage": "TTL 1st strike (h)"
+	},
+	"recidive.detector.ttl2": {
+		"defaultMessage": "TTL 2nd strike (h)"
+	},
+	"recidive.detector.ttl3": {
+		"defaultMessage": "TTL 3rd+ strike (h)"
+	},
 	"recidive.col.ip": {
 		"defaultMessage": "IP Address"
 	},

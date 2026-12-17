@@ -1,6 +1,6 @@
-import { IconBan, IconPlayerPlay, IconPlus, IconX } from "@tabler/icons-react";
+import { IconBan, IconPlayerPlay, IconPlus, IconSettings, IconX } from "@tabler/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
 	banRecidive,
 	checkRecidiveBlocks,
@@ -8,8 +8,10 @@ import {
 	getRecidiveWhitelist,
 	unbanRecidive,
 	updateRecidiveWhitelist,
+	updateSetting,
 } from "src/api/backend";
 import { Button } from "src/components";
+import { useSetting } from "src/hooks";
 import { T, intl } from "src/locale";
 import { showObjectSuccess } from "src/notifications";
 
@@ -37,6 +39,31 @@ const Recidive = () => {
 	const [newIp, setNewIp] = useState("");
 	const [newHours, setNewHours] = useState(24);
 	const [wlEntry, setWlEntry] = useState("");
+
+	// Detector config (setting "recidive-protection"): seeded disabled and
+	// no other UI edits it — this card is the arming switch + thresholds.
+	const { data: detectorSetting } = useSetting("recidive-protection");
+	const [detEnabled, setDetEnabled] = useState(false);
+	const [detWindow, setDetWindow] = useState(10);
+	const [detThreshold, setDetThreshold] = useState(20);
+	const [detTtl1, setDetTtl1] = useState(1);
+	const [detTtl2, setDetTtl2] = useState(6);
+	const [detTtl3, setDetTtl3] = useState(24);
+
+	useEffect(() => {
+		if (!detectorSetting?.value) return;
+		try {
+			const c = JSON.parse(detectorSetting.value);
+			setDetEnabled(!!c.enabled);
+			setDetWindow(Number(c.window_min) || 10);
+			setDetThreshold(Number(c.threshold) || 20);
+			setDetTtl1(Number(c.ttl1_h) || 1);
+			setDetTtl2(Number(c.ttl2_h) || 6);
+			setDetTtl3(Number(c.ttl3_h) || 24);
+		} catch {
+			// row not JSON yet — keep the defaults
+		}
+	}, [detectorSetting]);
 
 	const invalidate = () => {
 		queryClient.invalidateQueries({ queryKey: ["recidive-blocks"] });
@@ -73,6 +100,15 @@ const Recidive = () => {
 		},
 	});
 
+	const saveDetectorMut = useMutation({
+		mutationFn: (payload: { id: string; value: string; meta: Record<string, any> }) =>
+			updateSetting(payload),
+		onSuccess: () => {
+			showObjectSuccess("setting", "saved");
+			queryClient.invalidateQueries({ queryKey: ["setting", "recidive-protection"] });
+		},
+	});
+
 	const wlList = (whitelist as string[]) || [];
 
 	return (
@@ -80,6 +116,132 @@ const Recidive = () => {
 			<h2>
 				<T id="recidive.title" />
 			</h2>
+
+			<div className="card mb-4">
+				<div className="card-header">
+					<h3 className="card-title">
+						<IconSettings size={18} className="me-2" />
+						<T id="recidive.detector.title" />
+					</h3>
+					<div className="card-subtitle text-secondary">
+						<T id="recidive.detector.hint" />
+					</div>
+				</div>
+				<div className="card-body">
+					<div className="row align-items-center mb-2">
+						<span className="col">
+							<T id="recidive.detector.enabled" />
+						</span>
+						<span className="col-auto">
+							<label className="form-check form-check-single form-switch mb-0">
+								<input
+									id="recidive-detector-enabled"
+									type="checkbox"
+									className="form-check-input"
+									checked={detEnabled}
+									onChange={(e) => setDetEnabled(e.target.checked)}
+								/>
+							</label>
+						</span>
+					</div>
+					<div className="row g-2">
+						<div className="col">
+							<label className="form-label" htmlFor="recidive-detector-window">
+								<T id="recidive.detector.window" />
+							</label>
+							<input
+								id="recidive-detector-window"
+								type="number"
+								min={1}
+								max={1440}
+								className="form-control"
+								value={detWindow}
+								onChange={(e) => setDetWindow(Number(e.target.value) || 1)}
+							/>
+						</div>
+						<div className="col">
+							<label className="form-label" htmlFor="recidive-detector-threshold">
+								<T id="recidive.detector.threshold" />
+							</label>
+							<input
+								id="recidive-detector-threshold"
+								type="number"
+								min={1}
+								max={1000}
+								className="form-control"
+								value={detThreshold}
+								onChange={(e) => setDetThreshold(Number(e.target.value) || 1)}
+							/>
+						</div>
+						<div className="col">
+							<label className="form-label" htmlFor="recidive-detector-ttl1">
+								<T id="recidive.detector.ttl1" />
+							</label>
+							<input
+								id="recidive-detector-ttl1"
+								type="number"
+								min={1}
+								max={720}
+								className="form-control"
+								value={detTtl1}
+								onChange={(e) => setDetTtl1(Number(e.target.value) || 1)}
+							/>
+						</div>
+						<div className="col">
+							<label className="form-label" htmlFor="recidive-detector-ttl2">
+								<T id="recidive.detector.ttl2" />
+							</label>
+							<input
+								id="recidive-detector-ttl2"
+								type="number"
+								min={1}
+								max={720}
+								className="form-control"
+								value={detTtl2}
+								onChange={(e) => setDetTtl2(Number(e.target.value) || 1)}
+							/>
+						</div>
+						<div className="col">
+							<label className="form-label" htmlFor="recidive-detector-ttl3">
+								<T id="recidive.detector.ttl3" />
+							</label>
+							<input
+								id="recidive-detector-ttl3"
+								type="number"
+								min={1}
+								max={720}
+								className="form-control"
+								value={detTtl3}
+								onChange={(e) => setDetTtl3(Number(e.target.value) || 1)}
+							/>
+						</div>
+					</div>
+				</div>
+				<div className="card-footer text-end">
+					<Button
+						type="button"
+						actionType="primary"
+						className="bg-primary"
+						isLoading={saveDetectorMut.isPending}
+						onClick={() =>
+							saveDetectorMut.mutate({
+								id: "recidive-protection",
+								value: JSON.stringify({
+									enabled: detEnabled,
+									window_min: Math.max(1, detWindow),
+									threshold: Math.max(1, detThreshold),
+									ttl1_h: Math.max(1, detTtl1),
+									ttl2_h: Math.max(1, detTtl2),
+									ttl3_h: Math.max(1, detTtl3),
+								}),
+								meta: { enabled: detEnabled },
+							})
+						}
+					>
+						<T id="save" />
+					</Button>
+				</div>
+			</div>
 
 			<div className="card">
 				<div className="card-header">
