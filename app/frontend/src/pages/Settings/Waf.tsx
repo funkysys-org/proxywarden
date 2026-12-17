@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Alert } from "react-bootstrap";
 import { Button, Loading } from "src/components";
 import { useSetWafTuning, useWafTuning } from "src/hooks";
@@ -119,9 +119,9 @@ export default function Waf() {
 				</div>
 
 				<div className="mb-3">
-					<label className="form-label">
+					<div className="form-label">
 						<T id="settings.waf.exclusions" />
-					</label>
+					</div>
 					{exclusions.length > 0 && (
 						<ul className="list-group mb-3">
 							{exclusions.map((e) => (
@@ -138,6 +138,7 @@ export default function Waf() {
 					<div className="row g-2">
 						<div className="col-4">
 							<input
+								aria-label="Rule ID"
 								className="form-control font-monospace"
 								placeholder="942100"
 								value={newId}

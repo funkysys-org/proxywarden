@@ -176,8 +176,11 @@ const Recidive = () => {
 				<div className="card-body">
 					<div className="row g-2 align-items-end">
 						<div className="col">
-							<label className="form-label"><T id="recidive.col.ip" /></label>
+							<label className="form-label" htmlFor="recidive-ban-ip">
+								<T id="recidive.col.ip" />
+							</label>
 							<input
+								id="recidive-ban-ip"
 								type="text"
 								className="form-control"
 								placeholder="203.0.113.10"
@@ -186,8 +189,11 @@ const Recidive = () => {
 							/>
 						</div>
 						<div className="col-auto">
-							<label className="form-label"><T id="recidive.ban.hours" /></label>
+							<label className="form-label" htmlFor="recidive-ban-hours">
+								<T id="recidive.ban.hours" />
+							</label>
 							<input
+								id="recidive-ban-hours"
 								type="number"
 								min={1}
 								max={720}
@@ -241,8 +247,11 @@ const Recidive = () => {
 					</ul>
 					<div className="row g-2 align-items-end mt-3">
 						<div className="col">
-							<label className="form-label"><T id="recidive.whitelist.entry" /></label>
+							<label className="form-label" htmlFor="recidive-wl-entry">
+								<T id="recidive.whitelist.entry" />
+							</label>
 							<input
+								id="recidive-wl-entry"
 								type="text"
 								className="form-control"
 								placeholder="198.51.100.0/24"

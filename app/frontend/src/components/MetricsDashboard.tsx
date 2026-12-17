@@ -66,8 +66,7 @@ export const MetricsDashboard = () => {
 			const next = [...prev, sample];
 			return next.length > 120 ? next.slice(next.length - 120) : next;
 		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [dataUpdatedAt]);
+	}, [dataUpdatedAt, report, totals.requests, totals.inBytes, totals.outBytes]);
 
 	const rateSeries = samples.slice(1).map((s, i) => {
 		const prev = samples[i];

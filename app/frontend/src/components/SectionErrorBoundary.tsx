@@ -26,9 +26,7 @@ export class SectionErrorBoundary extends Component<Props, State> {
 		};
 	}
 
-	// biome-ignore lint/suspicious/noConsoleLog: last-resort diagnostics
 	componentDidCatch(err: unknown) {
-		// eslint-disable-next-line no-console
 		console.error("Dashboard section crashed:", err);
 	}
 
