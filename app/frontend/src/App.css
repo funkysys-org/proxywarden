@@ -202,7 +202,16 @@ label.row {
 	}
 }
 
-/* Fix for dropdown menus being clipped by table-responsive containers. */
+/* Fix for dropdown menus being clipped by table-responsive containers.
+   Tabler 1.8 made .table-responsive position:relative — the dropdown menu's
+   containing block became the table box, which clips it at the table
+   bottom (overflow-x:auto forces overflow-y:auto) and makes you scroll
+   the table area to see it. Un-position the wrapper so the menu anchors
+   to the .card instead (.dropdown is static here by the rule above). */
+.table-responsive.table-responsive {
+	position: static;
+}
+
 .table-responsive .dropdown {
 	position: static;
 }
