@@ -67,6 +67,13 @@
 	font-family: var(--tblr-font-monospace);
 }
 
+/* Table pages: the content card fills the page column (SiteContainer is a
+   flex column). A content-sized card left the row-actions dropdown — which
+   is anchored to the card — falling past the fold, hidden until scroll. */
+.site-container > .card.mt-4 {
+	flex: 1 0 auto;
+}
+
 /* initials fallback avatars (UserAvatar): Tabler centres the text already */
 .avatar {
 	font-weight: 600;
