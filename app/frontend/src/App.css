@@ -13,20 +13,45 @@
 	--tblr-backdrop-opacity: 0.8 !important;
 }
 
-/* proxywarden brand accent — App.css loads before the dynamically imported
-   tabler.min.css, so the doubled :root outspecifies it. Theme-scoped primary:
-   light drops to 55% for WCAG AA (measured 4.60:1), dark keeps 60%. */
+/* ProxyWarden skin — the product site's navy/mint family (docs/index.html).
+   Dark-only: ThemeProvider pins data-bs-theme="dark". App.css loads before the
+   dynamically imported tabler.min.css, so the doubled :root outspecifies it. */
 :root:root {
-	--tblr-primary: oklch(60% 0.105 174deg);
-	--tblr-primary-rgb: 35, 148, 121; /* matches the oklch above (#239479) */
-}
-:root:root[data-bs-theme="light"] {
-	--tblr-primary: oklch(55% 0.105 174deg);
-	--tblr-primary-rgb: 0, 133, 107; /* #00856B, AA on light surfaces */
-}
-:root:root[data-bs-theme="dark"] {
-	--tblr-primary: oklch(60% 0.105 174deg);
-	--tblr-primary-rgb: 35, 148, 121;
+	--pw-bg: #0e1b2c;
+	--pw-bg-raise: #13233a;
+	--pw-bg-raise-2: #182b45;
+	--pw-ink: #f4f7fa;
+	--pw-ink-muted: #9fb0c3;
+	--pw-ink-faint: #66788d;
+	--pw-line: #233850;
+	--pw-green: #2ee6a6;
+	--pw-green-dim: #1d8f68;
+	--pw-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--pw-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Tabler token remap (v1.8: single light-dark() declarations — a plain
+	   value here pins the dark branch for good) */
+	color-scheme: dark;
+	--tblr-body-bg: var(--pw-bg);
+	--tblr-body-color: var(--pw-ink);
+	--tblr-bg-surface: var(--pw-bg-raise);
+	--tblr-bg-surface-secondary: var(--pw-bg-raise-2);
+	--tblr-bg-surface-tertiary: #1b3050;
+	--tblr-bg-forms: #0f1d30;
+	--tblr-border-color: var(--pw-line);
+	--tblr-border-color-translucent: rgba(35, 56, 80, 0.75);
+	--tblr-primary: var(--pw-green);
+	--tblr-primary-rgb: 46, 230, 166;
+	--tblr-secondary: var(--pw-ink-muted);
+	--tblr-secondary-rgb: 159, 176, 195;
+	--tblr-teal: var(--pw-green);
+	--tblr-teal-rgb: 46, 230, 166;
+	--tblr-link-color: var(--pw-green);
+	--tblr-link-hover-color: #43f0b6;
+	--tblr-font-sans-serif: var(--pw-font-sans);
+	--tblr-font-monospace: var(--pw-font-mono);
+	--tblr-border-radius: 8px;
+	--tblr-border-radius-lg: 12px;
 }
 
 [data-bs-theme="dark"] .modal-content {

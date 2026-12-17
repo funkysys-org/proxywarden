@@ -48,7 +48,7 @@ export default function TableWrapper() {
 
 	return (
 		<div className="card mt-4">
-			<div className="card-status-top bg-teal" />
+			<div className="card-status-top bg-primary" />
 			<div className="card-table">
 				<div className="card-header">
 					<div className="row w-full">

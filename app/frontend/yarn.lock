@@ -286,6 +286,16 @@
   resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.12.tgz#afefe785949f16ac4cdd1e695935a321572dd56a"
   integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
+"@fontsource/ibm-plex-mono@^5.3.2":
+  version "5.3.2"
+  resolved "https://registry.yarnpkg.com/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.2.tgz#8558644f03f9a37bde990c45bf61f73097e22747"
+  integrity sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==
+
+"@fontsource/ibm-plex-sans@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/ibm-plex-sans/-/ibm-plex-sans-5.3.1.tgz#3d30642da46f30620a112d927dabe4b8ea31efb7"
+  integrity sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==
+
 "@formatjs/cli-native-darwin-arm64@1.1.33":
   version "1.1.33"
   resolved "https://registry.yarnpkg.com/@formatjs/cli-native-darwin-arm64/-/cli-native-darwin-arm64-1.1.33.tgz#50d6a4fd4ff5b842e16aed2c258940e3b5301692"
@@ -779,10 +789,10 @@
   resolved "https://registry.yarnpkg.com/@swc/helpers/-/helpers-0.5.24.tgz#b1a41a35fcfb1413564981be1bab04b46168961b"
   integrity sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==
 
-"@tabler/core@^1.7.4":
-  version "1.7.4"
-  resolved "https://registry.yarnpkg.com/@tabler/core/-/core-1.7.4.tgz#2e1c25053d79d491319966e5b2864d68f39bcb2c"
-  integrity sha512-fHAPnsKl9JnJJkLxE5UbPkLUBlgn/G1b0urLh5LMGt2DnebpK2tZNEKD/8YiwGz67EoNahGretSsHovDOvJGWA==
+"@tabler/core@1.8.4":
+  version "1.8.4"
+  resolved "https://registry.yarnpkg.com/@tabler/core/-/core-1.8.4.tgz#9f62aa35097210aa01ced2bde6be1ec3118dbe16"
+  integrity sha512-y/61hTN7VN3X6qTa1n17ZqCEcbAQleN1p3yrbNW8VmRV0pgM+GzV74lVz0Yfs4rjrubWFO4WTn8XzQxJNLpqww==
   dependencies:
     "@popperjs/core" "^2.11.8"
 

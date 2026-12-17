@@ -159,7 +159,7 @@ const Dashboard = () => {
 									<div className="card-body">
 										<div className="row align-items-center">
 											<div className="col-auto">
-												<span className="bg-teal text-white avatar">
+												<span className="bg-primary text-white avatar">
 													<IconFileText />
 												</span>
 											</div>
@@ -180,7 +180,7 @@ const Dashboard = () => {
 
 			{!certsError && certRows.length > 0 && (
 				<div className="card mt-4">
-					<div className="card-status-top bg-teal" />
+					<div className="card-status-top bg-primary" />
 					<div className="card-header">
 						<h3 className="card-title">
 							<T id="certificates" />

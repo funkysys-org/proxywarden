@@ -253,7 +253,7 @@ export default function DefaultSite() {
 							<Button
 								type="submit"
 								actionType="primary"
-								className="ms-auto bg-teal"
+								className="ms-auto bg-primary"
 								data-bs-dismiss="modal"
 								isLoading={isSubmitting}
 								disabled={isSubmitting}

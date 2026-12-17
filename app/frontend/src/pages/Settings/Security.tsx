@@ -92,7 +92,7 @@ export default function Security() {
 					</div>
 					<div className="card-footer text-end">
 						<div className="d-flex">
-							<Button type="submit" actionType="primary" className="ms-auto bg-teal" isLoading={isSubmitting} disabled={isSubmitting}>
+							<Button type="submit" actionType="primary" className="ms-auto bg-primary" isLoading={isSubmitting} disabled={isSubmitting}>
 								<T id="save" />
 							</Button>
 						</div>

@@ -14,5 +14,4 @@ export * from "./SiteFooter";
 export * from "./SiteHeader";
 export * from "./SiteMenu";
 export * from "./Table";
-export * from "./ThemeSwitcher";
 export * from "./Unhealthy";

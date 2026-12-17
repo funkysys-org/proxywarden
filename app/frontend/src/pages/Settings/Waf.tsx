@@ -150,7 +150,7 @@ export default function Waf() {
 							<input className="form-control" placeholder="note (optional)" value={newNote} onChange={(e) => setNewNote(e.target.value)} />
 						</div>
 						<div className="col-auto">
-							<Button actionType="secondary" onClick={addExclusion} className="bg-teal">
+							<Button actionType="secondary" onClick={addExclusion} className="bg-primary">
 								<T id="settings.waf.add" />
 							</Button>
 						</div>
@@ -162,7 +162,7 @@ export default function Waf() {
 			</div>
 			<div className="card-footer text-end">
 				<div className="d-flex">
-					<Button type="submit" actionType="primary" className="ms-auto bg-teal" isLoading={isSubmitting} disabled={isSubmitting}>
+					<Button type="submit" actionType="primary" className="ms-auto bg-primary" isLoading={isSubmitting} disabled={isSubmitting}>
 						<T id="save" />
 					</Button>
 				</div>

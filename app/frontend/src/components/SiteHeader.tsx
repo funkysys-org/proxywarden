@@ -1,5 +1,5 @@
 import { IconLock, IconLogout, IconShieldLock, IconUser } from "@tabler/icons-react";
-import { LocalePicker, NavLink, ThemeSwitcher } from "src/components";
+import { LocalePicker, NavLink } from "src/components";
 import { useAuthState } from "src/context";
 import { useUser } from "src/hooks";
 import { T } from "src/locale";
@@ -44,9 +44,6 @@ export function SiteHeader() {
 						<div className="nav-item">
 							<LocalePicker />
 						</div>
-						<div className="nav-item">
-							<ThemeSwitcher />
-						</div>
 					</div>
 					<div className="nav-item d-md-flex">
 						<div className="nav-item dropdown">
@@ -83,7 +80,6 @@ export function SiteHeader() {
 											</div>
 										</div>
 										<div className="d-flex align-items-center">
-											<ThemeSwitcher className="me-n2" />
 											<LocalePicker menuAlign="end" />
 										</div>
 									</div>

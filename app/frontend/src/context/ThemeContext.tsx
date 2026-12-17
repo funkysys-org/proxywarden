@@ -1,7 +1,6 @@
 import type React from "react";
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, type ReactNode, useContext, useEffect } from "react";
 
-const StorageKey = "tabler-theme";
 export const Light = "light";
 export const Dark = "dark";
 
@@ -21,43 +20,32 @@ interface ThemeProviderProps {
 	children: ReactNode;
 }
 
-const getBrowserDefault = (): Theme => {
-	if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-		return Dark;
-	}
-	return Light;
-};
-
+// ProxyWarden ships dark-only (the product-site skin). The context shape is
+// kept for callers (LocalePicker's getTheme); toggle/set are neutralised.
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-	const [theme, setThemeState] = useState<Theme>(() => {
-		// Try to read theme from localStorage or use 'light' as default
-		if (typeof window !== "undefined") {
-			const stored = localStorage.getItem(StorageKey) as Theme | null;
-			return stored || getBrowserDefault();
-		}
-		return getBrowserDefault();
-	});
+	const theme: Theme = Dark;
+
+	// Pin synchronously pre-paint, as the old provider did in render.
+	document.documentElement.setAttribute("data-bs-theme", theme);
 
 	useEffect(() => {
 		document.body.dataset.theme = theme;
-		document.body.classList.remove(theme === Light ? Dark : Light);
+		document.body.classList.remove(Light);
 		document.body.classList.add(theme);
-		localStorage.setItem(StorageKey, theme);
-	}, [theme]);
+	}, []);
 
 	const toggleTheme = () => {
-		setThemeState((prev) => (prev === Light ? Dark : Light));
+		// dark-only skin: no-op
 	};
 
-	const setTheme = (newTheme: Theme) => {
-		setThemeState(newTheme);
+	const setTheme = (_newTheme: Theme) => {
+		// dark-only skin: no-op
 	};
 
 	const getTheme = () => {
 		return theme;
 	};
 
-	document.documentElement.setAttribute("data-bs-theme", theme);
 	return <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, getTheme }}>{children}</ThemeContext.Provider>;
 };
 

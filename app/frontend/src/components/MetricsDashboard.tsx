@@ -271,7 +271,7 @@ export const MetricsDashboard = () => {
 			</div>
 
 			<div className="card mt-4">
-				<div className="card-status-top bg-teal" />
+				<div className="card-status-top bg-primary" />
 			<div className="card-header">
 				<h3 className="card-title">
 					<T id="metrics.waf" />
